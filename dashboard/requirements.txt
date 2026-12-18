@@ -1,9 +1,9 @@
-streamlit_folium==0.27.1
-pandas==2.2.3
-matplotlib==3.9.4
-seaborn==0.13.2
-numpy==2.2.6
-statsmodels==0.14.6
-scipy==1.15.3
-folium==0.20.0
-joblib==1.5.0
+# tested on Python 3.10 and 3.11+
+streamlit>=1.50
+streamlit-folium>=0.24
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
+scipy>=1.11
+folium>=0.17

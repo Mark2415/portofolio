@@ -212,6 +212,10 @@ with st.sidebar:
 df_raw = load_data(DATA_DIR)
 df = df_raw[(df_raw['station'].isin(sel_stations))&(df_raw['year'].isin(sel_years))].copy()
 
+if df.empty:
+    st.warning("Tidak ada data untuk filter ini. Pilih minimal satu stasiun dan satu tahun di sidebar.")
+    st.stop()
+
 
 # HEADER
 st.markdown("""
@@ -325,7 +329,7 @@ elif menu == "Diagram tambahan":
             shape = "Simetris" if abs(sk)<0.5 else ("Skewed Kanan" if sk>0 else "Skewed Kiri")
             sk_rows.append({'Variabel':col,'Mean':round(d.mean(),2),'Std':round(d.std(),2),
                             'Skewness':round(sk,3),'Kurtosis':round(kt,3),'Bentuk':shape})
-        st.dataframe(pd.DataFrame(sk_rows),use_container_width=True,hide_index=True)
+        st.dataframe(pd.DataFrame(sk_rows),width="stretch",hide_index=True)
 
     # MULTIVARIATE
     with tab_multi:
@@ -375,7 +379,7 @@ elif menu == "Diagram tambahan":
             for lvl in pct_levels:
                 row[f'P{lvl}'] = round(np.percentile(d,lvl),2)
             pct_rows.append(row)
-        st.dataframe(pd.DataFrame(pct_rows),use_container_width=True,hide_index=True)
+        st.dataframe(pd.DataFrame(pct_rows),width="stretch",hide_index=True)
 
         st.markdown('<div class="section-title">Q-Q Plot — Uji Normalitas</div>', unsafe_allow_html=True)
         with plt.rc_context(DS):
@@ -400,7 +404,7 @@ elif menu == "Diagram tambahan":
             out_rows.append({'Variabel':col,'Q1':round(Q1,2),'Q3':round(Q3,2),'IQR':round(IQR,2),
                              'Lower':round(lower,2),'Upper':round(upper,2),
                              'Jumlah Outlier':int(n_out),'%':round(n_out/len(d)*100,2)})
-        st.dataframe(pd.DataFrame(out_rows),use_container_width=True,hide_index=True)
+        st.dataframe(pd.DataFrame(out_rows),width="stretch",hide_index=True)
 
         st.markdown('<div class="section-title">Normality Testing — Shapiro-Wilk</div>', unsafe_allow_html=True)
         sw_rows = []
@@ -409,7 +413,7 @@ elif menu == "Diagram tambahan":
             stat,p = shapiro(samp)
             sw_rows.append({'Variabel':col,'W-stat':round(stat,4),'p-value':round(p,6),
                             'Normal?':'✅ Ya' if p>0.05 else '❌ Tidak'})
-        st.dataframe(pd.DataFrame(sw_rows),use_container_width=True,hide_index=True)
+        st.dataframe(pd.DataFrame(sw_rows),width="stretch",hide_index=True)
 
     # KATEGORIKAL
     with tab_cat:
@@ -470,18 +474,24 @@ elif menu == "Diagram tambahan":
                 fig.tight_layout(); st.pyplot(fig); plt.close()
 
         st.markdown('<div class="section-title">ANOVA Test</div>', unsafe_allow_html=True)
+        def anova_row(name, groups):
+            # f_oneway needs at least two groups with data
+            groups = [g for g in groups if len(g) > 0]
+            if len(groups) < 2:
+                return {'Uji':name,'F-stat':None,'p-value':None,
+                        'Kesimpulan':'Butuh minimal 2 grup (ubah filter)'}
+            f,p = f_oneway(*groups)
+            return {'Uji':name,'F-stat':round(f,4),'p-value':round(p,8),
+                    'Kesimpulan':'✅ Signifikan' if p<0.05 else '❌ Tidak Signifikan'}
+
         g_st = [df_cat[df_cat['station']==s]['PM2.5'].dropna().values for s in df_cat['station'].unique()]
-        f1,p1 = f_oneway(*g_st)
         g_ti = [df_cat[df_cat['Tier_Premi']==t]['NO2'].dropna().values
                 for t in tier_order if t in df_cat['Tier_Premi'].unique()]
-        f2,p2 = f_oneway(*g_ti)
         anova_df = pd.DataFrame([
-            {'Uji':'PM2.5 antar Stasiun','F-stat':round(f1,4),'p-value':round(p1,8),
-             'Kesimpulan':'✅ Signifikan' if p1<0.05 else '❌ Tidak Signifikan'},
-            {'Uji':'NO2 antar Tier Premi','F-stat':round(f2,4),'p-value':round(p2,8),
-             'Kesimpulan':'✅ Signifikan' if p2<0.05 else '❌ Tidak Signifikan'},
+            anova_row('PM2.5 antar Stasiun', g_st),
+            anova_row('NO2 antar Tier Premi', g_ti),
         ])
-        st.dataframe(anova_df,use_container_width=True,hide_index=True)
+        st.dataframe(anova_df,width="stretch",hide_index=True)
 
 # PERTANYAAN 1
 elif menu == "Pertanyaan 1 — Lalu Lintas":
@@ -545,7 +555,7 @@ elif menu == "Pertanyaan 1 — Lalu Lintas":
                   else '🟡 Pantau real-time + Siaga pengalihan' if s=='Awas'
                   else '🟢 Normal, monitoring rutin')
     st.dataframe(ss[['PM2.5','PM10','Avg_Particulate','Status','Rekomendasi']].round(2).head(n_rows),
-                 use_container_width=True)
+                 width="stretch")
     st.markdown("""<div class="insight-box">
     <b>Insight:</b> <b>Gucheng</b> satu-satunya zona Bahaya (101.67 µg/m³) selama Q4 2016–Q1 2017.
     Tidak ada stasiun aman — seluruh Beijing di zona Awas saat musim dingin.
@@ -694,7 +704,7 @@ elif menu == "Pertanyaan 3 — Asuransi":
             fig.tight_layout(); st.pyplot(fig); plt.close()
 
     st.markdown('<div class="section-title">Struktur Premi per Stasiun</div>', unsafe_allow_html=True)
-    st.dataframe(pr3.head(n_rows),use_container_width=True)
+    st.dataframe(pr3.head(n_rows),width="stretch")
     st.markdown("""<div class="insight-box">
     <b>Insight:</b> <b>Wanliu</b> Risk Index 97.0 → premi tertinggi Rp 1.000.000/bulan.
     <b>Desember</b> = puncak NO2 (77.50 µg/m³ di 2016) — bulan klaim tertinggi.
@@ -726,10 +736,14 @@ elif menu == "Analisis Lanjutan":
                           'Recency':(ref_d-pd.to_datetime(grp['date'].max())).days,
                           'Frequency':grp['date'].nunique(),
                           'Magnitude':round(grp['PM2.5'].mean(),2)})
+        if not rfm_l:
+            st.info("Tidak ada spike PM2.5 > 150 µg/m³ pada filter ini.")
+            st.stop()
         rfm = pd.DataFrame(rfm_l).set_index('station')
-        rb = pd.qcut(rfm['Recency'],  q=3,labels=False,duplicates='drop')
-        fb = pd.qcut(rfm['Frequency'],q=3,labels=False,duplicates='drop')
-        mb = pd.qcut(rfm['Magnitude'],q=3,labels=False,duplicates='drop')
+        # qcut returns NaN when there are too few distinct values (e.g. one station)
+        rb = pd.qcut(rfm['Recency'],  q=3,labels=False,duplicates='drop').fillna(0)
+        fb = pd.qcut(rfm['Frequency'],q=3,labels=False,duplicates='drop').fillna(0)
+        mb = pd.qcut(rfm['Magnitude'],q=3,labels=False,duplicates='drop').fillna(0)
         rfm['R_score']   = (rb.max()-rb+1).astype(int)
         rfm['F_score']   = (fb+1).astype(int)
         rfm['M_score']   = (mb+1).astype(int)
@@ -752,7 +766,7 @@ elif menu == "Analisis Lanjutan":
             hnd = [mpatches.Patch(color=c,label=l) for l,c in sc_rfm.items()]
             fig.legend(handles=hnd,loc='lower center',ncol=4,fontsize=9,bbox_to_anchor=(0.5,-0.04))
             fig.tight_layout(); st.pyplot(fig); plt.close()
-        st.dataframe(rfm_s.head(n_rows),use_container_width=True)
+        st.dataframe(rfm_s.head(n_rows),width="stretch")
 
     with tab2:
         st.markdown('<div class="section-title">Clustering Manual Grouping</div>', unsafe_allow_html=True)
@@ -790,7 +804,7 @@ elif menu == "Analisis Lanjutan":
                 hnd2 = [mpatches.Patch(color=c,label=l) for l,c in kc.items()]
                 ax.legend(handles=hnd2,fontsize=7); ax.grid(alpha=0.2)
                 fig.tight_layout(); st.pyplot(fig); plt.close()
-        st.dataframe(ps2.head(n_rows),use_container_width=True)
+        st.dataframe(ps2.head(n_rows),width="stretch")
 
     with tab3:
         st.markdown('<div class="section-title">Peta Distribusi Polusi per Stasiun</div>', unsafe_allow_html=True)
@@ -852,4 +866,4 @@ elif menu == "Analisis Lanjutan":
                 ax.set_ylabel('%'); ax.legend(fontsize=7,loc='upper right'); ax.grid(axis='y',alpha=0.2)
                 fig.tight_layout(); st.pyplot(fig); plt.close()
         smry = pd.DataFrame({'Kategori':AQI_LABELS,'Jumlah Jam':gd.values.astype(int),'%':gp.values})
-        st.dataframe(smry.head(n_rows),use_container_width=True,hide_index=True)
+        st.dataframe(smry.head(n_rows),width="stretch",hide_index=True)

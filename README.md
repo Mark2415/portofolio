@@ -6,7 +6,7 @@ Analisis data end-to-end (wrangling → EDA → visualisasi → dashboard) pada 
 **Dataset:** [PRSA Multi-Site Air Quality, UCI](https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data) (Maret 2013 – Februari 2017)
 
 ## Tools
-Python 3.11 · pandas · NumPy · matplotlib · seaborn · SciPy · Folium · Streamlit
+Python 3.10 · pandas · NumPy · matplotlib · seaborn · SciPy · Folium · Streamlit
 
 ## Pertanyaan bisnis
 1. **Perencana kota:** bagaimana mengintegrasikan data historis PM2.5 dan PM10 ke sistem manajemen lalu lintas untuk membatasi kendaraan (Q4 2016 – Q1 2017)?
@@ -26,19 +26,31 @@ Python 3.11 · pandas · NumPy · matplotlib · seaborn · SciPy · Folium · St
 - Jam pengiriman paling aman: **12.00–16.00**.
 - Rekomendasi: integrasi data PM real-time dengan ambang otomatis 100 µg/m³ untuk mengaktifkan pembatasan kendaraan.
 
+## Screenshot
+![Dashboard kualitas udara](air-quality-dashboard.png)
+
+Ringkasan di halaman Overview (semua stasiun, 2013–2017): 420.768 baris data, rata-rata PM2.5 79,8 µg/m³, rata-rata PM10 104,8 µg/m³, dan 49,7% jam berstatus tidak sehat (PM2.5 > 55).
+
 ## Menjalankan dashboard
+Jalankan dari **folder utama repo** (bukan dari `dashboard/`), karena data dibaca dari `source/dirty/`:
 ```bash
 pip install -r requirements.txt
-cd dashboard
-streamlit run dashboard.py
+streamlit run dashboard/dashboard.py
 ```
-Buka http://localhost:8501. Pastikan `source/dirty/` berisi 12 file CSV.
+Di Windows, kalau `streamlit` tidak dikenali:
+```powershell
+py -3.10 -m pip install -r requirements.txt
+py -3.10 -m streamlit run dashboard/dashboard.py
+```
+Buka http://localhost:8501. Sudah diuji di Python 3.10 (Streamlit 1.65, pandas 2.3); semua 6 halaman jalan, termasuk saat filter hanya 1 stasiun atau kosong.
 
 ## Struktur
 ```
-├── chart/                      # grafik analisis 1–3
 ├── dashboard/                  # dashboard.py, requirements.txt, runtime.txt
-├── output_analisis_lanjutan/   # peta & plot analisis lanjutan
-├── source/                     # data mentah per stasiun
-└── Proyek_Analisis_Data.ipynb  # notebook utama
+├── source/
+│   ├── dirty/                  # 12 file CSV mentah per stasiun (dipakai dashboard)
+│   └── RSA_Data_MERGED_...csv  # data gabungan
+├── Proyek_Analisis_Data.ipynb  # notebook utama
+├── requirements.txt
+└── link.txt                    # link dashboard live
 ```
