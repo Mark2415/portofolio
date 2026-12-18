@@ -1,0 +1,13 @@
+# data pribadi: JANGAN di-commit
+data/*
+!data/.gitkeep
+*.db
+*.xlsx
+.streamlit/secrets.toml
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.vscode/
