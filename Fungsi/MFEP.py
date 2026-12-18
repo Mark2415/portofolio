@@ -16,7 +16,18 @@ def hitung_mfep(data_alternatif, bobot, tipe_kriteria=None):
     # Jika tidak, normalisasi seperti SAW harus dilakukan terlebih dahulu.
     # Untuk kesederhanaan, kita anggap ini adalah weighted sum langsung.
     
-    hasil_akhir = data_alternatif.dot(bobot)
+    # Untuk kriteria 'cost', skala dibalik (max + min - x) agar nilai kecil mendapat skor tinggi,
+    # tetap dalam rentang skala yang sama
+    data_olah = data_alternatif.astype(float).copy()
+    for i, kriteria in enumerate(data_olah.columns):
+        if tipe_kriteria is not None and tipe_kriteria[i].lower() == 'cost':
+            kolom = data_olah[kriteria]
+            data_olah[kriteria] = kolom.max() + kolom.min() - kolom
+    if tipe_kriteria is not None and any(t.lower() == 'cost' for t in tipe_kriteria):
+        st.write("Skor kriteria 'cost' dibalik (max + min − x):")
+        st.dataframe(data_olah)
+
+    hasil_akhir = data_olah.dot(bobot)
     #Mempertahankan index (primary key) dari data asli
     hasil_df = pd.DataFrame(hasil_akhir, columns=['Nilai Akhir'], index=data_alternatif.index)
     

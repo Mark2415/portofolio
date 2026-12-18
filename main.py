@@ -122,26 +122,23 @@ col1, col2 = st.columns([1, 2])
 
 with col1:
     st.header("2. Hitung Bobot Kriteria (AHP)")
-    
-    if st.session_state.bobot_kriteria is not None:
-        st.header("3. Pilih Metode Ranking")
-        # Menggunakan fungsi baru untuk menampilkan data dengan slider
-        baca_data.tampilkan_data_dengan_filter(st.session_state.data_alternatif, "Data Alternatif")
-    if st.button("Hitung Bobot"):
+
+    data_siap = (st.session_state.matriks_perbandingan is not None
+                 and st.session_state.data_alternatif is not None)
+    if not data_siap:
+        st.info("Silakan masukkan data di sidebar terlebih dahulu.")
+    elif st.button("Hitung Bobot"):
         with st.spinner("Menghitung bobot dan konsistensi..."):
             bobot, konsisten = Bobot.hitung_bobot_ahp(st.session_state.matriks_perbandingan)
             if konsisten:
                 st.session_state.bobot_kriteria = bobot
             else:
                 st.session_state.bobot_kriteria = None # Reset jika tidak konsisten
-    else:
-        st.info("Silakan masukkan data di sidebar terlebih dahulu.")
 
-    if st.session_state.bobot_kriteria is not None:
+    if st.session_state.bobot_kriteria is not None and data_siap:
         st.header("3. Pilih Metode Ranking")
-        st.write("Data Alternatif:")
-        st.dataframe(st.session_state.data_alternatif)
-        
+        baca_data.tampilkan_data_dengan_filter(st.session_state.data_alternatif, "Data Alternatif")
+
         metode_ranking = st.selectbox(
             "Pilih metode untuk mengambil keputusan:",
             ("AHP", "SAW", "MFEP", "WP")
@@ -158,6 +155,13 @@ with col2:
         bobot = st.session_state.bobot_kriteria
         tipe = st.session_state.tipe_kriteria
         
+        data_num = data_alt.apply(pd.to_numeric, errors="coerce")
+        if data_num.isna().any().any() or (data_num <= 0).any().any():
+            st.error("Semua skor alternatif harus berupa angka lebih dari 0. "
+                     "Isi tabel Data Skor Alternatif di sidebar terlebih dahulu.")
+            st.stop()
+        data_alt = data_num
+
         if metode == "SAW":
             SAW.hitung_saw(data_alt, bobot, tipe)
         elif metode == "WP":

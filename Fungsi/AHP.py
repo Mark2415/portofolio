@@ -12,10 +12,13 @@ def hitung_ahp_ranking(data_alternatif, bobot, tipe_kriteria):
     st.write("Rumus Normalisasi:")
     st.latex(r'''r_{ij} = \frac{a_{ij}}{\sum_{k=1}^{n} a_{kj}} ''')
     
-# Menghitung jumlah dari setiap kolom kriteria
-    column_sums = data_alternatif.sum()
-    # Melakukan normalisasi dengan membagi setiap elemen dengan jumlah kolomnya
-    data_normalisasi = data_alternatif.div(column_sums)
+    st.write("Untuk kriteria 'cost', nilai dibalik terlebih dahulu (1/x) agar nilai yang lebih kecil mendapat prioritas lebih tinggi.")
+    data_olah = data_alternatif.astype(float).copy()
+    for i, kriteria in enumerate(data_olah.columns):
+        if tipe_kriteria is not None and tipe_kriteria[i].lower() == 'cost':
+            data_olah[kriteria] = 1 / data_olah[kriteria]
+    # Normalisasi: setiap elemen dibagi dengan jumlah kolomnya
+    data_normalisasi = data_olah.div(data_olah.sum())
     # --- AKHIR BAGIAN YANG DIUBAH ---
             
     st.write("Matriks Ternormalisasi:")
