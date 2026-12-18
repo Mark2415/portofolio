@@ -30,7 +30,7 @@ Revenue = `Quantity × UnitPrice`.
 | `data.csv` | Source data |
 
 ## Dashboard
-![Power BI dashboard](assets/powerbi-dashboard.png)
+![Power BI dashboard](powerbi-dashboard.png)
 
 Dashboard (3 pages in the PDF export):
 - **Overview:** KPI cards (total monthly sales, total customers, total transactions), customer-segment donut, country slicer, monthly sales trend and a gauge.
