@@ -18,7 +18,7 @@ def impute_data(df, numeric_method, categorical_method, k_neighbors=5):
     df_imputed = df.copy()
     
     numeric_cols = df_imputed.select_dtypes(include=np.number).columns
-    categorical_cols = df_imputed.select_dtypes(include='object').columns
+    categorical_cols = df_imputed.select_dtypes(include=['object', 'string', 'category']).columns
 
     # --- Logic for Numeric Method Selection ---
     if numeric_method == "Mean":
@@ -36,7 +36,8 @@ def impute_data(df, numeric_method, categorical_method, k_neighbors=5):
                 
     elif numeric_method == "KNN Imputer (Most Accurate)":
         if not df_imputed[numeric_cols].empty:
-            imputer = KNNImputer(n_neighbors=k_neighbors)
+            # keep_empty_features keeps all-empty columns, so the output has the same columns as the input
+            imputer = KNNImputer(n_neighbors=k_neighbors, keep_empty_features=True)
             df_imputed[numeric_cols] = imputer.fit_transform(df_imputed[numeric_cols])
             
     elif numeric_method == "Fill with 0":
@@ -60,7 +61,7 @@ st.title("Statistical Data Imputation App")
 st.write("Upload a CSV/Excel file, select a statistical method to fill missing data, and preview the results.")
 
 # 1. File Upload
-uploaded_file = st.file_uploader("Upload your CSV or Excel file", type=["csv", "excel"])
+uploaded_file = st.file_uploader("Upload your CSV or Excel file", type=["csv", "xlsx", "xls"])
 
 # --- ASK USER FOR THE MISSING DATA SYMBOL ---
 missing_symbol = st.text_input(
@@ -88,12 +89,23 @@ if uploaded_file is not None:
             # na_values also works for Excel
             df = pd.read_excel(uploaded_file, na_values=na_values_list)
         
-        st.session_state.df_original = df.copy()
-        st.session_state.df_imputed = None 
+        # Only reset results when a new file or a new missing symbol is used,
+        # so the imputed preview survives later reruns (e.g. clicking Download)
+        source_key = (uploaded_file.name, uploaded_file.size, missing_symbol)
+        if st.session_state.get('source_key') != source_key:
+            st.session_state.df_original = df.copy()
+            st.session_state.df_imputed = None
+            st.session_state.source_key = source_key
         
     except Exception as e:
         st.error(f"Error reading file: {e}")
         st.session_state.df_original = None # Reset on error
+
+if uploaded_file is None:
+    # Clear old results when the file is removed
+    st.session_state.df_original = None
+    st.session_state.df_imputed = None
+    st.session_state.pop('source_key', None)
 
 # Only display if data has been successfully uploaded
 if st.session_state.df_original is not None:
@@ -131,7 +143,7 @@ if st.session_state.df_original is not None:
     # --- 3. DISPLAY DATA PREVIEW ---
     st.header("Original Data Preview")
     st.write("Your data before changes (first 10 rows). Pandas will display your empty data as `NaN`.")
-    st.dataframe(df_original.head(10), use_container_width=True)
+    st.dataframe(df_original.head(10), width="stretch")
     
     # Display missing data summary
     missing_original = df_original.isnull().sum()
@@ -139,7 +151,7 @@ if st.session_state.df_original is not None:
     if not missing_original.empty:
         st.subheader("Missing Data Summary (Original)")
         st.write(f"The following columns have `{missing_symbol}` or empty values that have been converted to `NaN`:")
-        st.dataframe(missing_original.to_frame(name='Missing Count'), use_container_width=True)
+        st.dataframe(missing_original.to_frame(name='Missing Count'), width="stretch")
     else:
         st.info("The original dataset has no missing data (`NaN`).")
 
@@ -149,7 +161,7 @@ if st.session_state.df_original is not None:
         
         st.header("Preview of Imputed Data")
         st.write("Your data after the imputation method has been applied (first 10 rows).")
-        st.dataframe(df_imputed.head(10), use_container_width=True)
+        st.dataframe(df_imputed.head(10), width="stretch")
         
         missing_imputed_count = df_imputed.isnull().sum().sum()
         if missing_imputed_count == 0:
@@ -166,3 +178,4 @@ if st.session_state.df_original is not None:
         )
 else:
     st.info("Please upload a CSV or Excel file to begin.")
+
