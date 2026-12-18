@@ -1,95 +1,44 @@
-# Proyek Analisis data
-melakukan analisis data dari https://github.com/marceloreis/HTI/tree/master (akses tanggal 10 april 2026 19:00)
+# Proyek Analisis Data: Kualitas Udara Beijing (PRSA 2013–2017)
 
-## Cara Menjalankan
+Analisis data end-to-end (wrangling → EDA → visualisasi → dashboard) pada data kualitas udara 12 stasiun pemantauan di Beijing, untuk menjawab tiga pertanyaan bisnis dari sudut pandang berbeda.
 
-### 1. Install Python 3.11 (jika belum terinstall)
-bash
-winget install Python.Python.3.11
+**Dashboard live:** https://proyek-data-mailbin.streamlit.app/
+**Dataset:** [PRSA Multi-Site Air Quality, UCI](https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data) (Maret 2013 – Februari 2017)
 
-### 2. Uninstall library lama (disarankan agar tidak ada conflict)
-bash
-pip uninstall -r requirements.txt -y
+## Tools
+Python 3.11 · pandas · NumPy · matplotlib · seaborn · SciPy · Folium · Streamlit
 
-### 3. Install semua dependency
-bash
+## Pertanyaan bisnis
+1. **Perencana kota:** bagaimana mengintegrasikan data historis PM2.5 dan PM10 ke sistem manajemen lalu lintas untuk membatasi kendaraan (Q4 2016 – Q1 2017)?
+2. **Manajer operasi:** bagaimana mengukur korelasi variabel meteorologi dengan polusi untuk mengalihkan rute pengiriman (jam operasional 06.00–22.00)?
+3. **Aktuaris:** bagaimana fluktuasi SO2 dan NO2 dapat memodelkan potensi lonjakan klaim penyakit pernapasan saat musim dingin dan struktur premi per lokasi?
+
+## Proses
+- **Gathering:** 12 file CSV per stasiun, 18 variabel.
+- **Assessing/Cleaning:** missing value per stasiun ditangani dengan interpolasi berbasis waktu, lalu `ffill`/`bfill` untuk sisa data (cocok untuk time series).
+- **EDA & visualisasi:** klasifikasi zona polusi, korelasi meteorologi–polutan, pola per jam.
+- **Analisis lanjutan:** RFM-style (recency/frequency/magnitude lonjakan), clustering manual, analisis geospasial (peta Folium), binning level PM2.5/AQI.
+
+## Temuan utama
+- **Gucheng** satu-satunya stasiun di zona merah (rata-rata partikulat 101,67 µg/m³, ambang ≥ 100); 11 stasiun lain di zona kuning (60–100 µg/m³).
+- Polusi tertinggi terjadi pukul **20.00–01.00**, bertepatan dengan jam operasi truk logistik.
+- Kecepatan angin berkorelasi negatif dengan NO2 (r = −0,396), CO (−0,290), PM2.5 (−0,271). Suhu berkorelasi kuat positif dengan O3 (r = 0,592).
+- Jam pengiriman paling aman: **12.00–16.00**.
+- Rekomendasi: integrasi data PM real-time dengan ambang otomatis 100 µg/m³ untuk mengaktifkan pembatasan kendaraan.
+
+## Menjalankan dashboard
+```bash
 pip install -r requirements.txt
-
-### 4. Jalankan dashboard
-bash
+cd dashboard
 streamlit run dashboard.py
+```
+Buka http://localhost:8501. Pastikan `source/dirty/` berisi 12 file CSV.
 
-### 5. Buka di browser
-Setelah perintah di atas dijalankan, Streamlit akan otomatis membuka browser. Jika tidak terbuka, akses manual di:
-
-http://localhost:8501
-
-## Struktur Folder
-├── chart/
-│   ├── analisis_1_perencana_...png
-│   ├── analisis_2_logistik.png
-│   └── analisis_3_asuransi.png
-│
-├── dashboard/
-│   ├── dashboard.py
-│   ├── requirements.txt
-│   └── runtime.txt
-│
-├── output_analisis_lanjutan/
-│   ├── maps/
-│   │   └── M3_geospatial_pm2...html
-│   └── plots/
-│       ├── M2_manual_groupin...png
-│       ├── M3_geospatial_stati...png
-│       └── M4_binning_aqi.png
-│
-├── source/
-│   └── dirty/
-        ├── PRSA_Data_Aotizhongxin_20130301-20170228.csv
-        ├── PRSA_Data_Changping_20130301-20170228.csv
-        ├── PRSA_Data_Dingling_20130301-20170228.csv
-        ├── PRSA_Data_Dongsi_20130301-20170228.csv
-        ├── PRSA_Data_Guanyuan_20130301-20170228.csv
-        ├── PRSA_Data_Gucheng_20130301-20170228.csv
-        ├── PRSA_Data_Huairou_20130301-20170228.csv
-        ├── PRSA_Data_Nongzhanguan_20130301-20170228.csv
-        ├── PRSA_Data_Shunyi_20130301-20170228.csv
-        ├── PRSA_Data_Tiantan_20130301-20170228.csv
-        ├── PRSA_Data_Wanliu_20130301-20170228.csv
-        └── PRSA_Data_Wanshouxigong_20130301-20170228.csv
-│
-├── .gitignore
-├── how_to_run.txt
-├── Proyek_Analisis_Data.ipynb
-├── README.md
-├── requirements.txt
-└── link.txt
-
-## Requirements
-
-streamlit
-streamlit_folium==0.27.1
-pandas==2.2.3
-matplotlib==3.9.4
-seaborn==0.13.2
-numpy==2.2.6
-folium==0.20.0
-
-## Troubleshooting
-
-| Masalah | Solusi |
-|---------|--------|
-| `ModuleNotFoundError` | Jalankan ulang `pip install -r requirements.txt` |
-| `FileNotFoundError` CSV | Pastikan folder `source/dirty/` berisi 12 file CSV |
-| Port 8501 sudah dipakai | Jalankan `streamlit run dashboard.py --server.port 8502` |
-| Browser tidak terbuka otomatis | Buka manual `http://localhost:8501` |
-| Tampilan tidak update | Tekan `R` di terminal atau `Ctrl+C` lalu jalankan ulang |
-
-## Informasi Proyek
-
-| | |
-|-|-|
-| **Nama** | M Ns |
-| **Email** | cdcc325d6y0626@student.devacademy.id |
-| **Dataset** | PRSA Multi-Site Air Quality, Beijing 2013–2017 |
-| **Sumber** | [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data) |
+## Struktur
+```
+├── chart/                      # grafik analisis 1–3
+├── dashboard/                  # dashboard.py, requirements.txt, runtime.txt
+├── output_analisis_lanjutan/   # peta & plot analisis lanjutan
+├── source/                     # data mentah per stasiun
+└── Proyek_Analisis_Data.ipynb  # notebook utama
+```
