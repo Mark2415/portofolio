@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melvin Nagasari</title>
+<meta name="claude:search" content="Personal biodata and portfolio page of an information systems student focused on business intelligence and data science. It shows a profile, learning journey, skills, nine data projects filterable by type, and a certificate section with images of the certificates. Has an Indonesian and English language switch.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: satu kolom 1040px. Hero dua kolom (teks + kartu identitas), biodata sebagai kartu data, portofolio grid yang bisa disaring. */
+:root {
+  --bg: #edf1f4;
+  --surface: #f8fafb;
+  --fg: #13202b;
+  --muted: #52626f;
+  --line: #cbd5dc;
+  --accent: #0e6a8c;
+  --accent-ink: #ffffff;
+  --accent-soft: #d6e8ef;
+  --warm: #e3a008;
+  --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e161d;
+    --surface: #152028;
+    --fg: #e4ecf1;
+    --muted: #98a9b5;
+    --line: #263543;
+    --accent: #62c3e3;
+    --accent-ink: #07202b;
+    --accent-soft: #16303b;
+    --warm: #f0b429;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e161d;
+  --surface: #152028;
+  --fg: #e4ecf1;
+  --muted: #98a9b5;
+  --line: #263543;
+  --accent: #62c3e3;
+  --accent-ink: #07202b;
+  --accent-soft: #16303b;
+  --warm: #f0b429;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 16px/1.65 var(--body);
+  padding-block: 0 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin-inline: auto; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 28px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.brand { font: 800 1.15rem/1 var(--display); letter-spacing: -0.01em; }
+.top ul { display: flex; flex-wrap: wrap; gap: 2px 20px; list-style: none; margin: 0; padding: 0; }
+.top a { color: var(--muted); text-decoration: none; font-weight: 500; padding: 4px 0; }
+.top a:hover { color: var(--fg); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding-block: 56px 48px; }
+.hero > * { min-width: 0; }
+.eyebrow { font: 500 0.85rem/1.4 var(--mono); color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin: 0; }
+h1 { font: 800 clamp(2.5rem, 8vw, 4.4rem)/1 var(--display); letter-spacing: -0.035em; margin: 14px 0 16px; text-wrap: balance; }
+.lead { max-width: 54ch; color: var(--muted); font-size: 1.1rem; margin: 0; }
+.status { display: inline-flex; align-items: center; gap: 9px; margin-top: 22px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 0.9rem; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warm); flex: none; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn { display: inline-block; padding: 12px 22px; border: 1.5px solid var(--accent); border-radius: 6px; font-weight: 600; text-decoration: none; }
+.btn.pri { background: var(--accent); color: var(--accent-ink); }
+.btn.sec { color: var(--accent); }
+.idcard { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.idcard svg { display: block; width: 100%; height: auto; }
+.idcard .mono-lines { padding: 14px 18px 16px; font: 400 0.85rem/1.8 var(--mono); color: var(--muted); }
+.idcard b { color: var(--fg); font-weight: 500; }
+
+/* Sections */
+section { padding-block: 52px; border-top: 1px solid var(--line); }
+h2 { font: 700 clamp(1.7rem, 4.5vw, 2.3rem)/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 10px; text-wrap: balance; }
+.intro { color: var(--muted); max-width: 62ch; margin: 0 0 30px; }
+.tag-sample { display: inline-block; margin-left: 10px; padding: 2px 10px; vertical-align: middle; border: 1px dashed var(--warm); border-radius: 999px; font: 400 0.72rem/1.6 var(--mono); letter-spacing: 0.04em; color: var(--muted); text-transform: uppercase; }
+
+/* Biodata */
+.bio { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; }
+.bio > * { min-width: 0; }
+.bio p { margin: 0 0 16px; max-width: 60ch; }
+.card { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 6px 20px; }
+dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 22px; margin: 0; }
+dt { font: 400 0.76rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding: 13px 0; border-bottom: 1px solid var(--line); }
+dd { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+dt:nth-last-of-type(1), dd:last-of-type { border-bottom: 0; }
+
+/* Perjalanan */
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl li { display: grid; grid-template-columns: 130px 1fr; gap: 6px 28px; padding-block: 22px; border-top: 1px solid var(--line); }
+.tl li:first-child { border-top: 0; padding-top: 0; }
+.tl li > * { min-width: 0; }
+.yr { font: 500 0.9rem/1.6 var(--mono); color: var(--accent); }
+.kind { display: block; font: 400 0.72rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.tl h3 { font: 700 1.15rem/1.3 var(--display); margin: 0 0 4px; }
+.tl p { margin: 0; color: var(--muted); max-width: 62ch; }
+
+/* Keahlian */
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+.skills > * { min-width: 0; }
+.skills h3 { font: 500 0.8rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 14px 0 6px; }
+.skills ul { list-style: none; margin: 0 0 12px; padding: 0; }
+.row { display: grid; grid-template-columns: 1fr 96px; align-items: center; gap: 14px; padding-block: 9px; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.meter { display: flex; gap: 3px; }
+.meter i { flex: 1; height: 8px; border-radius: 2px; background: var(--line); }
+.meter i.on { background: var(--accent); }
+.legend { margin: 18px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+/* Portofolio */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 24px; }
+.chip { font: 500 0.92rem/1 var(--body); padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); cursor: pointer; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+#count { margin-left: auto; font: 400 0.85rem/1 var(--mono); color: var(--muted); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
+.grid > * { min-width: 0; }
+.proj { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.th { display: block; width: 100%; height: auto; background: var(--accent-soft); }
+img.th { aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+/* Animasi: hanya aktif bila pengunjung tidak meminta gerak berkurang */
+.progress { position: fixed; inset: 0 auto auto 0; height: 3px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; z-index: 50; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warm) 60%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
+  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  .hero > div:first-child > * { opacity: 0; animation: fadeUp .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero > div:first-child > :nth-child(1) { animation-delay: .05s; }
+  .hero > div:first-child > :nth-child(2) { animation-delay: .15s; }
+  .hero > div:first-child > :nth-child(3) { animation-delay: .27s; }
+  .hero > div:first-child > :nth-child(4) { animation-delay: .38s; }
+  .hero > div:first-child > :nth-child(5) { animation-delay: .5s; }
+  .idcard { opacity: 0; animation: fadeUp .8s .3s cubic-bezier(.2,.7,.2,1) forwards, floaty 6s 1.2s ease-in-out infinite; }
+  .dot { animation: pulse 2s infinite; }
+  .js-anim .reveal { opacity: 0; translate: 0 24px; transition: opacity .65s ease var(--d, 0s), translate .65s cubic-bezier(.2,.7,.2,1) var(--d, 0s), transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease; }
+  .js-anim .reveal.in { opacity: 1; translate: none; }
+  .js-anim .meter i.on { transform: scaleX(0); transform-origin: left; transition: transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--d, 0s) + var(--i, 0) * .08s + .25s); }
+  .js-anim .reveal.in .meter i.on, .js-anim .meter.in i.on { transform: scaleX(1); }
+  .proj, .card, .btn, .chip { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease, color .25s ease; }
+  .proj:hover { transform: translateY(-5px); box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--fg) 35%, transparent); border-color: var(--accent); }
+  .th { transition: transform .5s ease; }
+  .proj:hover img.th, .proj:hover svg.th { transform: scale(1.04); }
+  .proj { overflow: hidden; }
+  .btn:hover { transform: translateY(-2px); }
+  .chip:active, .btn:active, .copy:active { transform: scale(.96); }
+  .cgrp li { transition: background-color .2s ease, padding-left .2s ease; }
+  .cgrp li:hover { background: var(--accent-soft); padding-left: 8px; }
+  .tl li { transition: transform .25s ease; }
+  .tl li:hover { transform: translateX(4px); }
+  .top a { background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat; transition: background-size .25s ease, color .2s ease; }
+  .top a:hover { background-size: 100% 2px; }
+  .cfeat img { transition: transform .4s ease; }
+  .cfeat img:hover { transform: scale(1.02); }
+}
+
+.th .s { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+.th .p { fill: var(--accent-soft); }
+.th .a { fill: var(--accent); }
+.th .w { fill: var(--warm); }
+.th .l { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.proj-body { display: flex; flex: 1; flex-direction: column; gap: 10px; padding: 18px 20px 20px; }
+.meta { font: 400 0.76rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.proj h3 { font: 700 1.25rem/1.25 var(--display); margin: 0; }
+.proj p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+.hasil { color: var(--fg); }
+.hasil span { font: 500 0.76rem/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-right: 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.tags li { list-style: none; padding: 3px 10px; border: 1px solid var(--line); border-radius: 4px; font: 400 0.78rem/1.5 var(--mono); color: var(--muted); }
+.tags { margin-block-end: 0; padding-inline-start: 0; padding-block-end: 0; }
+
+/* Kontak */
+.contact { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; }
+.contact > * { min-width: 0; }
+.crow { display: grid; grid-template-columns: 96px 1fr auto; align-items: center; gap: 4px 16px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.crow:last-child { border-bottom: 0; }
+.crow > * { min-width: 0; }
+.crow .k { font: 400 0.76rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.crow .v { font-family: var(--mono); font-size: 0.92rem; overflow-wrap: anywhere; }
+.copy { font: 500 0.82rem/1 var(--body); padding: 8px 12px; border: 1px solid var(--accent); border-radius: 6px; background: transparent; color: var(--accent); cursor: pointer; min-width: 74px; }
+.copy:hover { background: var(--accent-soft); }
+.contact p { margin: 0 0 14px; max-width: 52ch; }
+
+footer { padding-block: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font: 400 0.85rem/1.6 var(--mono); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
+
+.th .d { fill: none; stroke: var(--warm); stroke-width: 2; stroke-dasharray: 6 5; }
+
+/* Sertifikat */
+.certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; align-items: start; }
+.certs > * { min-width: 0; }
+.cfeat { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: center; padding: 20px; }
+.cfeat img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.cfeat h3 { font: 700 1.3rem/1.25 var(--display); margin: 6px 0 10px; }
+.cfeat p { margin: 0 0 10px; color: var(--muted); }
+.cfeat .meta { font: 400 0.76rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.cfeat .cid { font: 400 0.85rem/1.5 var(--mono); color: var(--fg); overflow-wrap: anywhere; }
+.cgrp { padding: 18px 20px 8px; }
+.cgrp h3 { font: 700 1.2rem/1.3 var(--display); margin: 0 0 6px; display: flex; align-items: baseline; gap: 10px; }
+.cnt { font: 500 0.8rem/1 var(--mono); color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 3px 9px; }
+.cgrp ul { list-style: none; margin: 0; padding: 0; }
+.cgrp li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 11px 0; border-top: 1px solid var(--line); align-items: start; }
+.cn { font-size: 0.95rem; line-height: 1.45; overflow-wrap: anywhere; }
+.cd { grid-column: 1; font: 400 0.76rem/1.4 var(--mono); color: var(--muted); }
+.cd:empty { display: none; }
+.cl { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 12px; justify-content: flex-end; align-items: start; white-space: nowrap; }
+.cl a { color: var(--accent); font-weight: 600; font-size: 0.88rem; text-decoration: none; }
+.cl a:hover { text-decoration: underline; }
+@media (max-width: 820px) { .cfeat { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 400px) { .certs { grid-template-columns: minmax(0, 1fr); } }
+.plinks { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.plinks a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.plinks a:hover { text-decoration: underline; }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--surface); }
+.lang button { font: 500 0.8rem/1 var(--mono); letter-spacing: 0.06em; padding: 8px 13px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.lang button:hover { color: var(--fg); }
+.lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+@media (max-width: 820px) {
+  .hero, .bio, .contact { grid-template-columns: 1fr; gap: 28px; }
+  .hero { padding-block: 36px 32px; }
+  .idcard { max-width: 420px; }
+}
+@media (max-width: 560px) {
+  .tl li { grid-template-columns: 1fr; gap: 4px; }
+  .crow { grid-template-columns: 1fr auto; }
+  .crow .k { grid-column: 1 / -1; }
+  #count { margin-left: 0; width: 100%; }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Melvin Nagasari</div>
+    <nav aria-label="Navigasi halaman">
+      <ul>
+        <li><a href="#biodata">Biodata</a></li>
+        <li><a href="#perjalanan">Perjalanan</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#portofolio">Portofolio</a></li>
+        <li><a href="#sertifikat">Sertifikat</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Pilih bahasa">
+      <button type="button" data-lang="id" lang="id" aria-pressed="true">ID</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Biodata &amp; Portofolio</p>
+      <h1>Melvin Nagasari</h1>
+      <p class="lead">Mahasiswa Sistem Informasi peminatan Business Intelligence. Saya mengolah data mentah menjadi analisis dan dasbor yang membantu mengambil keputusan.</p>
+      <div class="status"><span class="dot"></span>Terbuka untuk magang di bidang data</div>
+      <div class="btns">
+        <a class="btn pri" href="#portofolio">Lihat portofolio</a>
+        <a class="btn sec" href="#biodata">Baca biodata</a>
+      </div>
+    </div>
+    <div class="idcard">
+      <svg viewBox="0 0 320 220" role="img" aria-label="Monogram MN">
+        <rect width="320" height="220" fill="var(--accent)"/>
+        <circle cx="270" cy="50" r="70" fill="var(--accent-soft)" opacity="0.18"/>
+        <circle cx="300" cy="190" r="48" fill="var(--accent-soft)" opacity="0.14"/>
+        <rect x="24" y="24" width="34" height="8" fill="var(--warm)"/>
+        <text x="22" y="186" font-size="132" font-weight="800" fill="var(--accent-ink)" style="font-family: var(--display); letter-spacing: -6px">MN</text>
+      </svg>
+      <div class="mono-lines">
+        <div><b>Jakarta</b> · WIB (UTC+7)</div>
+        <div><b>Semester akhir</b> · IPK 3,57 / 4,00</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="biodata">
+    <h2>Biodata</h2>
+    <p class="intro">Ringkasan singkat tentang saya.</p>
+    <div class="bio">
+      <div>
+        <p>Saya mahasiswa Sistem Informasi dengan peminatan Business Intelligence. Saya suka mengubah data mentah menjadi tabel, grafik, dan dasbor yang membantu orang mengambil keputusan.</p>
+        <p>Pada 2026 saya lulus penuh Coding Camp (DBS Foundation x Dicoding) kelas Data Scientist, lalu menyusun proyek-proyek saya di GitHub, satu proyek untuk satu branch.</p>
+        <p>Berikutnya saya akan mengambil ISBT Ilmuwan Data. Fokus saya sekarang di data, bukan pemrograman mobile.</p>
+      </div>
+      <div class="card">
+        <dl>
+          <dt>Nama</dt><dd>Melvin Nagasari</dd>
+          <dt>Domisili</dt><dd>Jakarta Barat, Indonesia</dd>
+          <dt>Pendidikan</dt><dd>S1 Sistem Informasi, Universitas Tarumanagara</dd>
+          <dt>Peminatan</dt><dd>Business Intelligence</dd>
+          <dt>Pelatihan</dt><dd>Coding Camp 2026, Data Scientist (lulus penuh)</dd>
+          <dt>Bahasa</dt><dd>Indonesia (ibu), Inggris (EF SET B2, TOEFL 503)</dd>
+          <dt>Status</dt><dd>Mahasiswa semester akhir, target lulus 2027</dd>
+          <dt>Rencana</dt><dd>ISBT Ilmuwan Data</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="perjalanan">
+    <h2>Pendidikan dan pengalaman</h2>
+    <p class="intro">Urutan dari yang terbaru.</p>
+    <ol class="tl">
+      <li>
+        <div><div class="yr">Berikutnya</div><span class="kind">Rencana</span></div>
+        <div>
+          <h3>ISBT Ilmuwan Data</h3>
+          <p>Rencana mengambil ISBT Ilmuwan Data untuk memperdalam ilmu data.</p>
+        </div>
+      </li>
+      <li>
+        <div><div class="yr">Sep – Okt 2026</div><span class="kind">Pelatihan</span></div>
+        <div>
+          <h3>IBM SkillsBuild: Data - AI Agent for Data Analysis</h3>
+          <p>Program 9 jam bersama Hacktiv8 Indonesia. Proyek akhir mendapat nilai 88,25.</p>
+        </div>
+      </li>
+      <li>
+        <div><div class="yr">Feb – Jul 2026</div><span class="kind">Pelatihan</span></div>
+        <div>
+          <h3>Coding Camp 2026 · Data Scientist</h3>
+          <p>Lulus penuh program DBS Foundation x Dicoding: 961 jam, nilai rata-rata 89,83. Capstone LearnGuard bernilai 95, bagian saya adalah data science.</p>
+        </div>
+      </li>
+      <li>
+        <div><div class="yr">2023 – kini</div><span class="kind">Pendidikan</span></div>
+        <div>
+          <h3>S1 Sistem Informasi · Universitas Tarumanagara</h3>
+          <p>Peminatan Business Intelligence: mempelajari cara mengolah data bisnis menjadi informasi untuk pengambilan keputusan.</p>
+        </div>
+      </li>
+      <li>
+        <div><div class="yr">Agt – Des 2024</div><span class="kind">Pengalaman</span></div>
+        <div>
+          <h3>Staf Humas · Tribute Concert The Music Lives On</h3>
+          <p>Menyusun dan menyebarkan pesan siaran, membantu menjaga kehadiran latihan di 90%, dan mencari mitra media dengan tingkat keberhasilan 75%.</p>
+        </div>
+      </li>
+      <li>
+        <div><div class="yr">Okt 2023 – Jul 2025</div><span class="kind">Pengalaman</span></div>
+        <div>
+          <h3>Facilities Specialist · Paduan Suara Universitas Tarumanagara</h3>
+          <p>Mengelola barang dan ruangan organisasi, mencatat inventaris, dan berkoordinasi dengan divisi lain untuk kebutuhan harian maupun mendadak.</p>
+        </div>
+      </li>
+      <li>
+        <div><div class="yr">2020 – 2023</div><span class="kind">Pendidikan</span></div>
+        <div>
+          <h3>SMA Regina Pacis · IPA</h3>
+          <p>Aktif di paduan suara sekolah, panitia acara, dan publikasi.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="keahlian">
+    <h2>Keahlian</h2>
+    <p class="intro">Tingkat penguasaan diukur dari proyek di portofolio.</p>
+    <div class="skills">
+      <div class="card">
+        <h3>Data dan analisis</h3>
+        <ul>
+          <li class="row"><span>Python</span><span class="meter" role="img" aria-label="4 dari 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+          <li class="row"><span>SQL</span><span class="meter" role="img" aria-label="3 dari 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+          <li class="row"><span>Pandas dan analisis data</span><span class="meter" role="img" aria-label="4 dari 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+          <li class="row"><span>Machine learning</span><span class="meter" role="img" aria-label="3 dari 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>BI dan visualisasi</h3>
+        <ul>
+          <li class="row"><span>Power BI</span><span class="meter" role="img" aria-label="3 dari 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+          <li class="row"><span>Tableau</span><span class="meter" role="img" aria-label="3 dari 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+          <li class="row"><span>Streamlit</span><span class="meter" role="img" aria-label="4 dari 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+          <li class="row"><span>Plotly dan seaborn</span><span class="meter" role="img" aria-label="4 dari 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Alat</h3>
+        <ul>
+          <li class="row"><span>Git dan GitHub</span><span class="meter" role="img" aria-label="4 dari 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+          <li class="row"><span>Jupyter Notebook</span><span class="meter" role="img" aria-label="4 dari 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></li>
+          <li class="row"><span>SQL Server dan SQLite</span><span class="meter" role="img" aria-label="3 dari 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legend">Skala 1 sampai 5, dinilai dari proyek di portofolio: 1 baru mulai, 3 bisa dikerjakan mandiri, 5 siap mengajarkan ke orang lain.</p>
+  </section>
+
+  <section id="portofolio">
+    <h2>Portofolio</h2>
+    <p class="intro">Sembilan proyek data dari GitHub, urut dari yang paling awal. Saring menurut jenis pekerjaan.</p>
+    <div class="filters" role="group" aria-label="Saring proyek">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Semua</button>
+      <button class="chip" type="button" data-f="bi" aria-pressed="false">Dasbor BI</button>
+      <button class="chip" type="button" data-f="analisis" aria-pressed="false">Analisis data</button>
+      <button class="chip" type="button" data-f="ml" aria-pressed="false">Prediksi</button>
+      <button class="chip" type="button" data-f="alat" aria-pressed="false">Alat</button>
+      <span id="count" aria-live="polite">9 proyek</span>
+    </div>
+
+    <div class="grid">
+      <article class="proj" data-cat="analisis">
+        <svg class="th" viewBox="0 0 320 180" role="img" aria-label="Sketsa grafik cuaca dengan batas ekstrem">
+          <rect class="s" x="24" y="16" width="272" height="148" rx="8"/>
+          <line class="d" x1="44" y1="62" x2="276" y2="62"/>
+          <polyline class="l" points="44,126 76,110 108,120 140,94 172,102 204,34 236,98 268,112"/>
+          <circle class="w" cx="204" cy="34" r="8"/>
+        </svg>
+        <div class="proj-body">
+          <div class="meta">Analisis data · Jun 2025</div>
+          <h3>Pendeteksi Cuaca Ekstrem</h3>
+          <p>Mendeteksi kejadian cuaca ekstrem di Kabupaten Fakfak dari data iklim 2010 sampai 2024: suhu, kelembapan, curah hujan, dan kecepatan angin.</p>
+          <p class="hasil"><span>Hasil</span>Laporan bulanan 2010 sampai 2024 untuk 6 variabel cuaca.</p>
+          <div class="plinks"><a href="https://github.com/Mark2415/portofolio/tree/extreme_weather_events_detector" target="_blank" rel="noopener">Lihat kode di GitHub</a></div>
+          <ul class="tags"><li>Python</li><li>Jupyter</li><li>CSV</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="alat">
+        <img class="th" src="covers/spk.jpg" alt="Tangkapan layar aplikasi Sistem Pendukung Keputusan" aria-label="Tangkapan layar aplikasi Sistem Pendukung Keputusan" loading="lazy">
+        <div class="proj-body">
+          <div class="meta">Alat · Sep–Okt 2025</div>
+          <h3>Sistem Pendukung Keputusan AHP, SAW, WP, MFEP</h3>
+          <p>Aplikasi Streamlit yang menerapkan empat metode pengambilan keputusan (AHP, SAW, WP, MFEP) untuk memeringkat alternatif, lengkap dengan langkah hitungnya.</p>
+          <p class="hasil"><span>Hasil</span>4 metode dalam satu aplikasi; pada kasus uji, keempatnya memberi 5 teratas yang sama.</p>
+          <div class="plinks"><a href="https://github.com/Mark2415/portofolio/tree/Implementation_Of_Support_Systems_Using_AHP_SAW_WP_and_MFEP_Methods" target="_blank" rel="noopener">Lihat kode di GitHub</a></div>
+          <ul class="tags"><li>Python</li><li>pandas</li><li>Streamlit</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="bi">
+        <img class="th" src="covers/powerbi.jpg" alt="Tangkapan layar dasbor Power BI penjualan e-commerce" aria-label="Tangkapan layar dasbor Power BI penjualan e-commerce" loading="lazy">
+        <div class="proj-body">
+          <div class="meta">Dasbor BI · Okt 2025</div>
+          <h3>Analisis Penjualan E-commerce dengan Power BI</h3>
+          <p>Dasbor interaktif penjualan e-commerce. Data diolah di SQL Server lalu divisualisasikan di Power BI, dari dataset e-commerce Kaggle.</p>
+          <p class="hasil"><span>Hasil</span>Ada video demo, file .pbix, dan laporan PDF.</p>
+          <div class="plinks"><a href="https://github.com/Mark2415/portofolio/tree/Interactive_E-commerce_Sales_Analysis_with_Power_BI" target="_blank" rel="noopener">Lihat kode di GitHub</a></div>
+          <ul class="tags"><li>SQL Server</li><li>Power BI</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="alat">
+        <img class="th" src="covers/data-filler.jpg" alt="Tangkapan layar alat Pengisi Data Hilang" aria-label="Tangkapan layar alat Pengisi Data Hilang" loading="lazy">
+        <div class="proj-body">
+          <div class="meta">Alat · Okt 2025</div>
+          <h3>Pengisi Data Hilang</h3>
+          <p>Alat web untuk mengisi nilai yang hilang pada data mentah, dibuat untuk mempercepat tahap persiapan data penelitian.</p>
+          <p class="hasil"><span>Hasil</span>Sudah online dan bisa dipakai lewat browser.</p>
+          <div class="plinks">
+            <a href="https://data-filler-made-by-mark5412.streamlit.app/" target="_blank" rel="noopener">Buka aplikasi</a>
+            <a href="https://github.com/Mark2415/portofolio/tree/Missing_data_filler" target="_blank" rel="noopener">Lihat kode di GitHub</a>
+          </div>
+          <ul class="tags"><li>Python</li><li>Streamlit</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="bi">
+        <img class="th" src="covers/ecommerce-python.jpg" alt="Tangkapan layar dasbor Streamlit penjualan e-commerce" aria-label="Tangkapan layar dasbor Streamlit penjualan e-commerce" loading="lazy">
+        <div class="proj-body">
+          <div class="meta">Dasbor BI · Jan 2026</div>
+          <h3>Analisis Penjualan E-commerce dengan Python</h3>
+          <p>Analisis penjualan dari dataset e-commerce yang sama, dibuat dengan Python, Streamlit, dan Plotly.</p>
+          <p class="hasil"><span>Hasil</span>Dataset yang sama dikerjakan dengan dua alat: Power BI dan Python.</p>
+          <div class="plinks"><a href="https://github.com/Mark2415/portofolio/tree/Interactive_E-commerce_Sales_Analysis_with_Python" target="_blank" rel="noopener">Lihat kode di GitHub</a></div>
+          <ul class="tags"><li>Python</li><li>pandas</li><li>Streamlit</li><li>Plotly</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="analisis" id="udara">
+        <img class="th" src="covers/kualitas-udara.jpg" alt="Tangkapan layar dasbor kualitas udara" aria-label="Tangkapan layar dasbor kualitas udara" loading="lazy">
+        <div class="proj-body">
+          <div class="meta">Analisis data · Apr 2026</div>
+          <h3>Analisis Data Kualitas Udara</h3>
+          <p>Analisis data kualitas udara beberapa stasiun periode 2013 sampai 2017, termasuk peta geospasial PM2.5 dan pengelompokan AQI, dengan dasbor Streamlit.</p>
+          <p class="hasil"><span>Hasil</span>3 sudut analisis (perencana, logistik, asuransi) plus dasbor interaktif.</p>
+          <div class="plinks"><a href="https://proyek-data-mailbin.streamlit.app/" target="_blank" rel="noopener">Buka dasbor</a> <a href="https://github.com/Mark2415/portofolio/tree/Proyek_Analisis_Data" target="_blank" rel="noopener">Lihat kode di GitHub</a></div>
+          <ul class="tags"><li>Python</li><li>Jupyter</li><li>Streamlit</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="ml">
+        <img class="th" src="covers/jaya-jaya.jpg" alt="Tangkapan layar aplikasi prediksi dropout" aria-label="Tangkapan layar aplikasi prediksi dropout" loading="lazy">
+        <div class="proj-body">
+          <div class="meta">Prediksi · 2026</div>
+          <h3>Prediksi Dropout Jaya Jaya Institut</h3>
+          <p>Analisis profil siswa dan pengaruh beasiswa terhadap dropout, dasbor Tableau, dan model prediksi yang dipasang sebagai aplikasi Streamlit.</p>
+          <p class="hasil"><span>Hasil</span>Dropout 32,12% (1.421 siswa); tunggakan biaya jadi faktor risiko terbesar.</p>
+          <div class="plinks">
+            <a href="https://jaya-jaya-institute-student-dropout-predict.streamlit.app/" target="_blank" rel="noopener">Buka aplikasi</a>
+            <a href="https://github.com/Mark2415/portofolio/tree/Jaya_Jaya_Institut_Student_Dropout_Prediction" target="_blank" rel="noopener">Lihat kode di GitHub</a>
+          </div>
+          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Tableau</li><li>Streamlit</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="ml">
+        <img class="th" src="covers/learnguard.jpg" alt="Tangkapan layar dasbor LearnGuard" aria-label="Tangkapan layar dasbor LearnGuard" loading="lazy">
+        <div class="proj-body">
+          <div class="meta">Prediksi · 2026</div>
+          <h3>LearnGuard: Peringatan Dini Siswa Berisiko</h3>
+          <p>Capstone tim: sistem peringatan dini siswa berisiko gagal dari pola aktivitas belajar daring. Bagian saya adalah data science, dari pembersihan data sampai model dan dasbor.</p>
+          <p class="hasil"><span>Hasil</span>Model XGBoost dengan ROC-AUC 0,72; ambang 0,30 menjaring 91% siswa berisiko.</p>
+          <div class="plinks">
+            <a href="https://learnguard-data.streamlit.app/" target="_blank" rel="noopener">Buka dasbor</a>
+            <a href="https://github.com/Mark2415/portofolio/tree/LearnGuard_Student_Risk_Early_Warning" target="_blank" rel="noopener">Lihat kode di GitHub</a>
+          </div>
+          <ul class="tags"><li>Python</li><li>XGBoost</li><li>scikit-learn</li><li>Streamlit</li></ul>
+        </div>
+      </article>
+
+      <article class="proj" data-cat="alat">
+        <img class="th" src="covers/keuangan.jpg" alt="Tangkapan layar dasbor pencatat keuangan (data demo)" aria-label="Tangkapan layar dasbor pencatat keuangan (data demo)" loading="lazy">
+        <div class="proj-body">
+          <div class="meta">Alat · 2026</div>
+          <h3>Pencatat Keuangan Pribadi</h3>
+          <p>Aplikasi pencatat keuangan pribadi: scan struk dengan OCR, import mutasi bank dan sheet lama, dasbor KPI, serta ekspor data.</p>
+          <p class="hasil"><span>Hasil</span>Dilengkapi tes otomatis dan CI; tangkapan layar memakai data demo.</p>
+          <div class="plinks"><a href="https://github.com/Mark2415/portofolio/tree/Personal_Finance_Tracker_Streamlit" target="_blank" rel="noopener">Lihat kode di GitHub</a></div>
+          <ul class="tags"><li>Python</li><li>SQLite</li><li>Streamlit</li><li>pytest</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="sertifikat">
+    <h2>Sertifikat</h2>
+    <p class="intro">Bukti pelatihan dan sertifikasi. Klik Lihat untuk membuka gambar sertifikatnya. Sertifikat Dicoding punya tautan Verifikasi ke situs penerbitnya.</p>
+    <div class="certs">
+      <div class="card cfeat">
+        <a href="certs/coding-camp-2026.jpg" target="_blank" rel="noopener"><img src="certs/coding-camp-2026.jpg" alt="Sertifikat Coding Camp 2026 kelas Data Scientist" loading="lazy"></a>
+        <div>
+          <div class="meta">Program utama</div>
+          <h3>Coding Camp 2026 powered by DBS Foundation x Dicoding</h3>
+          <p>Kelas Data Scientist, 9 Februari sampai 20 Juli 2026. Lulus penuh dengan 961 jam belajar dan nilai rata-rata 89,83.</p>
+          <p class="cid">CC26/GRAD/XXVI-07/CDCC325D6Y0626</p>
+          <div class="plinks"><a href="certs/coding-camp-2026.jpg" target="_blank" rel="noopener">Lihat sertifikat</a></div>
+        </div>
+      </div>
+
+      <div class="card cgrp">
+        <h3>Dicoding <span class="cnt">15</span></h3>
+        <ul>
+          <li><span class="cn">Introduction to Financial Literacy</span><span class="cd">2025-11-18</span><span class="cl"><a href="certs/dicoding-finance.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/1RXYQ7E1QZVM" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Memulai Dasar Pemrograman untuk Menjadi Pengembang Software</span><span class="cd">2026-02-11</span><span class="cl"><a href="certs/dicoding-dasar-pemrograman.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/NVP7NY78VZR0" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Pengenalan ke Logika Pemrograman (Programming Logic 101)</span><span class="cd">2026-02-13</span><span class="cl"><a href="certs/dicoding-logika.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/MRZMW51KRPYQ" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Belajar Dasar Git dengan GitHub</span><span class="cd">2026-02-15</span><span class="cl"><a href="certs/dicoding-git.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/4EXG1YVWDPRL" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Belajar Dasar Data Science</span><span class="cd">2026-02-17</span><span class="cl"><a href="certs/dicoding-data-science.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/JLX1V1Y15Z72" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Memulai Pemrograman dengan Python</span><span class="cd">2026-02-22</span><span class="cl"><a href="certs/dicoding-python.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/L4PQ93K3OPO1" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Belajar Machine Learning untuk Pemula</span><span class="cd">2026-03-24</span><span class="cl"><a href="certs/dicoding-ml.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/81P2O7N7NZOY" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Belajar Fundamental Analisis Data</span><span class="cd">2026-04-16</span><span class="cl"><a href="certs/dicoding-analisis-data.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/GRX5WO5KYZ0M" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Belajar Fundamental Pemrosesan Data</span><span class="cd">2026-04</span><span class="cl"><a href="https://www.dicoding.com/certificates/N9ZONOWY6XG5" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Belajar Matematika untuk Data Science</span><span class="cd">2026-04-26</span><span class="cl"><a href="certs/dicoding-matematika.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/1OP8R26RVZQK" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Spec-Driven Development dengan Kiro</span><span class="cd">2026-05-04</span><span class="cl"><a href="certs/dicoding-kiro.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/MEPJO2E4WZ3V" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Belajar Dasar Cloud dan Gen AI di AWS</span><span class="cd">2026-05-05</span><span class="cl"><a href="certs/dicoding-aws.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/53XE1KY3VZRN" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">Belajar Dasar AI</span><span class="cd">2026-05-08</span><span class="cl"><a href="certs/dicoding-ai.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/L4PQ92KWVPO1" target="_blank" rel="noopener">Verifikasi</a></span></li>
+          <li><span class="cn">English for Business Communication (nilai 72%)</span><span class="cd">2026-06-25</span><span class="cl"><a href="certs/dicoding-english.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Belajar Dasar Structured Query Language (SQL)</span><span class="cd">2026-12-08</span><span class="cl"><a href="certs/dicoding-sql.jpg" target="_blank" rel="noopener">Lihat</a><a href="https://www.dicoding.com/certificates/1OP87J7R1ZQK" target="_blank" rel="noopener">Verifikasi</a></span></li>
+        </ul>
+      </div>
+
+      <div class="card cgrp">
+        <h3>IBM SkillsBuild <span class="cnt">14</span></h3>
+        <ul>
+          <li><span class="cn">AI Ethics</span><span class="cd">2026-04-24</span><span class="cl"><a href="certs/ibm-ai-ethics.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Introduction to Artificial Intelligence</span><span class="cd">2026-04</span><span class="cl"><a href="certs/ibm-intro-ai.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Introduction to Generative AI</span><span class="cd">2026-04</span><span class="cl"><a href="certs/ibm-intro-genai.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Introduction to Tableau Desktop</span><span class="cd">2026-09-06</span><span class="cl"><a href="certs/ibm-tableau.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Getting Started with Data</span><span class="cd">2026-09-06</span><span class="cl"><a href="certs/ibm-getting-started-data.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Classifying Data Using IBM Granite</span><span class="cd">2026-09-06</span><span class="cl"><a href="certs/ibm-granite.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Data Science Landscape</span><span class="cd">2026-09-06</span><span class="cl"><a href="certs/ibm-ds-landscape.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Introduction to Data Concepts</span><span class="cd">2026-09-06</span><span class="cl"><a href="certs/ibm-data-concepts.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">AI Literacy</span><span class="cd">2026-09-08</span><span class="cl"><a href="certs/ibm-ai-literacy.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Interacting with AI</span><span class="cd">2026-09-08</span><span class="cl"><a href="certs/ibm-interacting-ai.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Exploring Artificial Intelligence</span><span class="cd">2026-09-08</span><span class="cl"><a href="certs/ibm-exploring-ai.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Natural Language Processing and Computer Vision</span><span class="cd">2026-09-08</span><span class="cl"><a href="certs/ibm-nlp-cv.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Unleashing the Power of AI Agents</span><span class="cd">2026-09-09</span><span class="cl"><a href="certs/ibm-ai-agents.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Data - AI Agent for Data Analysis (Hacktiv8 Indonesia, 9 jam, nilai 88,25)</span><span class="cd">2026-10-27</span><span class="cl"><a href="certs/ibm-ai-agent-data-analysis.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+        </ul>
+      </div>
+
+      <div class="card cgrp">
+        <h3>Bahasa dan lainnya <span class="cnt">7</span></h3>
+        <ul>
+          <li><span class="cn">Kaggle: Intro to SQL</span><span class="cd">2025-06</span><span class="cl"></span></li>
+          <li><span class="cn">Kaggle: Advanced SQL</span><span class="cd">2025-07</span><span class="cl"></span></li>
+          <li><span class="cn">MyEduSolve: pelatihan Generative AI (3 jam)</span><span class="cd">2025-05-15</span><span class="cl"><a href="certs/myedusolve-genai.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">freeCodeCamp: Legacy JavaScript Algorithms and Data Structures (sekitar 300 jam)</span><span class="cd">2025-10</span><span class="cl"><a href="certs/freecodecamp-js.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">EF SET: 56/100, level B2</span><span class="cd">2025-10-10</span><span class="cl"><a href="certs/ef-set.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Gemini Certified University Student (Google for Education)</span><span class="cd">2026-08-28</span><span class="cl"><a href="certs/google-gemini.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Online TOEFL Test 5 (Englishvit): skor 503</span><span class="cd">2026-11-02</span><span class="cl"></span></li>
+        </ul>
+      </div>
+
+      <div class="card cgrp">
+        <h3>Organisasi dan relawan <span class="cnt">6</span></h3>
+        <ul>
+          <li><span class="cn">Panitia · CHOIROLOGY, Paduan Suara Universitas Tarumanagara</span><span class="cd">2024-09-28</span><span class="cl"><a href="certs/psut-choirology.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Sie Hubungan Masyarakat · The Music Lives On (konser PSUT)</span><span class="cd">2024-11-23</span><span class="cl"><a href="certs/psut-tribute-humas.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Penyanyi · The Music Lives On (konser PSUT)</span><span class="cd">2024-11-23</span><span class="cl"><a href="certs/psut-tribute-penyanyi.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Solo Singer · Serenade13, Students’ Recital PSUT</span><span class="cd">2025-05-08</span><span class="cl"><a href="certs/psut-serenade13.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Relawan · Mini MCU / Pemeriksaan Kesehatan, Gereja Kristus Salvator Slipi</span><span class="cd">2025-03-23</span><span class="cl"><a href="certs/relawan-mini-mcu.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+          <li><span class="cn">Relawan non kesehatan · Bakti sosial pemeriksaan kesehatan, Gereja Kristus Salvator</span><span class="cd">2026-02-01</span><span class="cl"><a href="certs/relawan-bakti-sosial.jpg" target="_blank" rel="noopener">Lihat</a></span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legend">Sertifikat tanpa tombol Lihat belum diunggah ke halaman ini.</p>
+  </section>
+
+  <section id="kontak">
+    <h2>Kontak</h2>
+    <div class="contact">
+      <div>
+        <p>Saya sedang memperdalam Business Intelligence dan ilmu data. Terbuka untuk berdiskusi, belajar bersama, atau mengerjakan proyek data.</p>
+        <p>Kode semua proyek ada di GitHub, satu proyek untuk satu branch. Untuk menghubungi saya, kirim email dengan penjelasan singkat.</p>
+      </div>
+      <div class="card">
+        <div class="crow"><span class="k">Email</span><span class="v" id="c-email">melvinnagasari16@gmail.com</span><button class="copy" type="button" data-copy="c-email">Salin</button></div>
+        <div class="crow"><span class="k">GitHub</span><span class="v" id="c-gh">github.com/Mark2415/portofolio</span><button class="copy" type="button" data-copy="c-gh">Salin</button></div>
+        <div class="crow"><span class="k">LinkedIn</span><span class="v" id="c-li">linkedin.com/in/melvin-ns</span><button class="copy" type="button" data-copy="c-li">Salin</button></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Melvin Nagasari</span>
+    <span>Diperbarui Desember 2026 · Jakarta</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.proj');
+  var count = document.getElementById('count');
+  var lang = 'id';
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var f = chip.getAttribute('data-f');
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      var n = 0;
+      cards.forEach(function (card) {
+        var show = f === 'all' || card.getAttribute('data-cat') === f;
+        card.hidden = !show;
+        if (show) n++;
+      });
+      count.textContent = n + (lang === 'en' ? ' projects' : ' proyek');
+    });
+  });
+
+  function selectText(el) {
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    var s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  }
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      var text = el.textContent;
+      var done = function (msg) {
+        btn.textContent = msg;
+        setTimeout(function () { btn.textContent = lang === 'en' ? 'Copy' : 'Salin'; }, 1800);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(
+          function () { done(lang === 'en' ? 'Copied' : 'Tersalin'); },
+          function () { selectText(el); done(lang === 'en' ? 'Selected' : 'Terpilih'); }
+        );
+      } catch (e) {
+        selectText(el);
+        done(lang === 'en' ? 'Selected' : 'Terpilih');
+      }
+    });
+  });
+
+  /* Bahasa: ID (teks asli) atau EN. Terjemahan Inggris ditulis manual di kamus DICT di bawah:
+     kunci = teks Indonesia persis seperti di halaman, nilai = teks Inggris. */
+  var SKIP = 'script,style,.copy,#count,.tags,.brand,h1,.v,.lang button';
+  var DICT = {
+      "Biodata": "Profile",
+      "Perjalanan": "Journey",
+      "Keahlian": "Skills",
+      "Portofolio": "Portfolio",
+      "Kontak": "Contact",
+      "Biodata & Portofolio": "Profile & Portfolio",
+      "Mahasiswa Teknik Informatika yang membangun situs web dan aplikasi sederhana yang dipakai orang sungguhan. Fokus di front-end dan desain antarmuka.": "Computer Science student who builds websites and simple apps that real people use. Focused on front-end and interface design.",
+      "Terbuka untuk magang dan proyek freelance": "Open to internships and freelance projects",
+      "Lihat portofolio": "View portfolio",
+      "Baca biodata": "Read profile",
+      "· IPK 3,78 / 4,00": "· GPA 3.78 / 4.00",
+      "Data contoh": "Sample data",
+      "Ringkasan diri dan data pribadi. Ganti isian contoh dengan data milikmu sendiri.": "A short summary and personal details. Replace the sample entries with your own data.",
+      "Saya tertarik pada cara sebuah tampilan sederhana bisa membuat pekerjaan orang jadi lebih ringan. Sejak semester 3 saya mengerjakan situs untuk usaha kecil, dari toko kopi sampai warung makan.": "I am interested in how a simple interface can make people's work lighter. Since my third semester I have built sites for small businesses, from a coffee shop to a food stall.",
+      "Di luar kuliah, saya menulis catatan belajar tentang JavaScript dan desain antarmuka, dan membantu teman satu angkatan menyiapkan portofolio pertama mereka.": "Outside class, I write study notes on JavaScript and interface design, and help classmates prepare their first portfolios.",
+      "Saya paling nyaman bekerja dalam tim kecil yang rajin berbagi umpan balik dan mau mencoba versi kasar lebih dulu.": "I work best in small teams that share feedback often and are willing to try a rough version first.",
+      "Nama": "Name",
+      "Lahir": "Born",
+      "Domisili": "Residence",
+      "Pendidikan": "Education",
+      "Bahasa": "Languages",
+      "Minat": "Interests",
+      "Jakarta, 16 Maret 2004": "Jakarta, March 16, 2004",
+      "S1 Teknik Informatika, Universitas Contoh": "Bachelor of Computer Science, Universitas Contoh",
+      "Indonesia (ibu), Inggris (aktif)": "Indonesian (native), English (active)",
+      "Front-end, desain UI, aksesibilitas web": "Front-end, UI design, web accessibility",
+      "Mahasiswa aktif, target lulus 2027": "Active student, expected to graduate in 2027",
+      "Pendidikan dan pengalaman": "Education and experience",
+      "Urutan dari yang terbaru.": "Most recent first.",
+      "2025 – kini": "2025 – present",
+      "2022 – kini": "2022 – present",
+      "Pengalaman": "Experience",
+      "Magang Front-End Developer · PT Contoh Digital Nusantara": "Front-End Developer Intern · PT Contoh Digital Nusantara",
+      "Membangun komponen UI React untuk dasbor internal. Waktu muat halaman utama turun dari 4,1 detik menjadi 1,8 detik.": "Built React UI components for an internal dashboard. Main page load time dropped from 4.1 seconds to 1.8 seconds.",
+      "Freelance Desainer Web · 5 klien UMKM": "Freelance Web Designer · 5 small-business clients",
+      "Merancang dan menerbitkan situs profil usaha, mulai dari wawancara kebutuhan sampai serah terima.": "Designed and launched business profile sites, from requirements interviews to handover.",
+      "Asisten Praktikum Pemrograman Web": "Web Programming Lab Assistant",
+      "Membimbing 40 mahasiswa semester 3 dalam praktikum HTML, CSS, dan JavaScript.": "Guided 40 third-semester students in HTML, CSS, and JavaScript labs.",
+      "S1 Teknik Informatika · Universitas Contoh": "B.Sc. Computer Science · Universitas Contoh",
+      "IPK 3,78 dari 4,00. Peminatan rekayasa perangkat lunak, skripsi tentang aksesibilitas situs UMKM.": "GPA 3.78 out of 4.00. Software engineering track, thesis on the accessibility of small-business websites.",
+      "SMA Negeri 1 Contoh · Jurusan IPA": "SMA Negeri 1 Contoh · Science Track",
+      "Ketua ekstrakurikuler Komputer dan juara 2 lomba desain poster tingkat kota.": "Head of the Computer club and 2nd place in a city-level poster design contest.",
+      "Tingkat penguasaan menurut penilaian saya sendiri.": "Proficiency by my own assessment.",
+      "Desain": "Design",
+      "Pendukung": "Supporting",
+      "Riset pengguna": "User research",
+      "Presentasi": "Presentation",
+      "Skala 1 sampai 5: 1 baru mulai, 3 bisa dikerjakan mandiri, 5 siap mengajarkan ke orang lain.": "Scale 1 to 5: 1 just starting, 3 can work independently, 5 ready to teach others.",
+      "Proyek contoh": "Sample projects",
+      "Enam proyek terpilih. Saring menurut jenis pekerjaan.": "Six selected projects. Filter by type of work.",
+      "Semua": "All",
+      "Aplikasi": "App",
+      "Aplikasi · 2025": "App · 2025",
+      "Aplikasi · 2023": "App · 2023",
+      "Desain · 2024": "Design · 2024",
+      "Hasil": "Result",
+      "Toko Kopi Lokal": "Local Coffee Shop",
+      "Toko online untuk roastery kecil di Bandung, lengkap dengan katalog biji kopi dan keranjang belanja.": "Online store for a small roastery in Bandung, with a coffee bean catalog and shopping cart.",
+      "Pesanan online naik 32% dalam 2 bulan.": "Online orders rose 32% in 2 months.",
+      "Catatan Kas": "Cash Notes",
+      "Pencatat pemasukan dan pengeluaran harian untuk pedagang kecil, bisa dipakai tanpa internet.": "Daily income and expense tracker for small traders, works without internet.",
+      "Diuji 120 pengguna di dua pasar.": "Tested by 120 users in two markets.",
+      "Identitas Warung Nusantara": "Warung Nusantara Identity",
+      "Logo, palet warna, dan pedoman penggunaan untuk warung makan keluarga yang baru membuka cabang kedua.": "Logo, color palette, and usage guidelines for a family food stall opening its second branch.",
+      "5 media terpakai: kemasan, spanduk, menu, seragam, stiker.": "Applied to 5 media: packaging, banner, menu, uniform, stickers.",
+      "Dasbor Nilai Siswa": "Student Grades Dashboard",
+      "Rekap nilai dan kehadiran per kelas untuk guru SMP, dengan grafik perkembangan tiap siswa.": "Grade and attendance summaries per class for middle school teachers, with a progress chart for each student.",
+      "Rekap semester turun dari 3 jam jadi 10 menit.": "Semester summary time dropped from 3 hours to 10 minutes.",
+      "UI Kit Desa Wisata": "Tourism Village UI Kit",
+      "Kumpulan komponen Figma untuk situs desa wisata, dibuat agar pengelola desa bisa menyusun halaman sendiri.": "A set of Figma components for a tourism village site, made so the village managers can build pages themselves.",
+      "48 komponen, dipakai di 3 halaman situs desa.": "48 components, used on 3 pages of the village site.",
+      "Jadwal Kuliah": "Class Schedule",
+      "Pengingat jadwal kuliah dan tenggat tugas. Notifikasi muncul 30 menit sebelum kelas atau tenggat.": "Reminders for class schedules and assignment deadlines. Notifications appear 30 minutes before a class or deadline.",
+      "Dipakai 60 teman satu fakultas.": "Used by 60 classmates in the same faculty.",
+      "Sedang mencari kesempatan magang atau proyek freelance di bidang front-end dan desain antarmuka.": "Looking for internship or freelance opportunities in front-end and interface design.",
+      "Kirim pesan singkat berisi kebutuhanmu dan tenggat yang diharapkan. Saya biasanya membalas dalam 1 hari kerja.": "Send a short message with what you need and your expected deadline. I usually reply within 1 business day.",
+      "Diperbarui Oktober 2026 · Jakarta": "Updated October 2026 · Jakarta",
+      "Navigasi halaman": "Page navigation",
+      "Pilih bahasa": "Choose language",
+      "Saring proyek": "Filter projects",
+      "Sketsa halaman toko online": "Sketch of an online store page",
+      "Sketsa layar aplikasi keuangan": "Sketch of a finance app screen",
+      "Sketsa logo dan teks kemasan": "Sketch of a logo and packaging text",
+      "Sketsa dasbor dengan grafik garis": "Sketch of a dashboard with a line chart",
+      "Sketsa komponen UI kit": "Sketch of UI kit components",
+      "Sketsa kalender jadwal kuliah": "Sketch of a class schedule calendar",
+      "Mahasiswa Sistem Informasi peminatan Business Intelligence. Saya mengolah data mentah menjadi analisis dan dasbor yang membantu mengambil keputusan.": "Information Systems student majoring in Business Intelligence. I turn raw data into analysis and dashboards that help people make decisions.",
+      "Berikutnya: ISBT Ilmuwan Data": "Next: ISBT Data Scientist",
+      "Sistem Informasi": "Information Systems",
+      "Ringkasan singkat tentang saya.": "A short summary about me.",
+      "Saya mahasiswa Sistem Informasi dengan peminatan Business Intelligence. Saya suka mengubah data mentah menjadi tabel, grafik, dan dasbor yang membantu orang mengambil keputusan.": "I am an Information Systems student majoring in Business Intelligence. I like turning raw data into tables, charts, and dashboards that help people make decisions.",
+      "Pada 2026 saya mengikuti Coding Camp kelas Data Scientist, lalu menyusun proyek-proyek saya di GitHub, satu proyek untuk satu branch.": "In 2026 I joined Coding Camp in the Data Scientist class, then organized my projects on GitHub, one project per branch.",
+      "Berikutnya saya akan mengambil ISBT Ilmuwan Data. Fokus saya sekarang di data, bukan pemrograman mobile.": "Next I plan to take the ISBT Data Scientist program. My focus now is data, not mobile programming.",
+      "Panggilan": "Nickname",
+      "S1 Sistem Informasi": "Bachelor of Information Systems",
+      "Peminatan": "Concentration",
+      "Pelatihan": "Training",
+      "Rencana": "Plan",
+      "ISBT Ilmuwan Data": "ISBT Data Scientist",
+      "Business Intelligence, analisis data, ilmu data": "Business Intelligence, data analysis, data science",
+      "Perjalanan belajar": "Learning journey",
+      "Dari yang paling baru.": "Most recent first.",
+      "Berikutnya": "Next",
+      "Rencana mengambil ISBT Ilmuwan Data untuk memperdalam ilmu data.": "Plans to take the ISBT Data Scientist program to deepen data science skills.",
+      "Kini": "Now",
+      "S1 Sistem Informasi · Peminatan Business Intelligence": "B.Sc. Information Systems · Business Intelligence Concentration",
+      "Mempelajari cara mengolah data bisnis menjadi informasi untuk pengambilan keputusan.": "Learning how to turn business data into information for decision making.",
+      "Mengikuti pelatihan kelas Data Scientist.": "Took part in the Data Scientist class.",
+      "Proyek": "Projects",
+      "Portofolio di GitHub": "Portfolio on GitHub",
+      "Mengerjakan 6 proyek data, dari analisis cuaca sampai dasbor Power BI dan Streamlit.": "Worked on 6 data projects, from weather analysis to Power BI and Streamlit dashboards.",
+      "Alat yang saya pakai di proyek-proyek di bawah.": "Tools I use in the projects below.",
+      "Data dan analisis": "Data and analysis",
+      "BI dan basis data": "BI and databases",
+      "Lainnya": "Other",
+      "Enam proyek data dari GitHub. Saring menurut jenis pekerjaan.": "Six data projects from GitHub. Filter by type of work.",
+      "Dasbor BI": "BI dashboards",
+      "Analisis data": "Data analysis",
+      "Alat": "Tools",
+      "Dasbor BI · Okt 2025": "BI dashboard · Oct 2025",
+      "Dasbor BI · Jan 2026": "BI dashboard · Jan 2026",
+      "Analisis data · Apr 2026": "Data analysis · Apr 2026",
+      "Analisis data · Jun 2025": "Data analysis · Jun 2025",
+      "Alat · Okt 2025": "Tool · Oct 2025",
+      "Analisis Penjualan E-commerce dengan Power BI": "E-commerce Sales Analysis with Power BI",
+      "Dasbor interaktif penjualan e-commerce. Data diolah di SQL Server lalu divisualisasikan di Power BI, dari dataset e-commerce Kaggle.": "Interactive e-commerce sales dashboard. Data prepared in SQL Server and visualized in Power BI, from a Kaggle e-commerce dataset.",
+      "Ada video demo, file .pbix, dan laporan PDF.": "Includes a demo video, a .pbix file, and a PDF report.",
+      "Lihat kode di GitHub": "View code on GitHub",
+      "Analisis Penjualan E-commerce dengan Python": "E-commerce Sales Analysis with Python",
+      "Analisis penjualan dari dataset e-commerce yang sama, dibuat dengan Python, Streamlit, dan Plotly.": "Sales analysis from the same e-commerce dataset, built with Python, Streamlit, and Plotly.",
+      "Dataset yang sama dikerjakan dengan dua alat: Power BI dan Python.": "The same dataset worked with two tools: Power BI and Python.",
+      "Analisis Data Kualitas Udara": "Air Quality Data Analysis",
+      "Analisis data kualitas udara beberapa stasiun periode 2013 sampai 2017, termasuk peta geospasial PM2.5 dan pengelompokan AQI, dengan dasbor Streamlit.": "Air quality analysis from several stations for 2013 to 2017, including a PM2.5 geospatial map and AQI binning, with a Streamlit dashboard.",
+      "3 sudut analisis (perencana, logistik, asuransi) plus dasbor interaktif.": "3 analysis angles (planning, logistics, insurance) plus an interactive dashboard.",
+      "Pendeteksi Cuaca Ekstrem": "Extreme Weather Detector",
+      "Mendeteksi kejadian cuaca ekstrem di Kabupaten Fakfak dari data iklim 2010 sampai 2024: suhu, kelembapan, curah hujan, dan kecepatan angin.": "Detects extreme weather events in Fakfak Regency from 2010 to 2024 climate data: temperature, humidity, rainfall, and wind speed.",
+      "Laporan bulanan 2010 sampai 2024 untuk 6 variabel cuaca.": "Monthly reports from 2010 to 2024 for 6 weather variables.",
+      "Sistem Pendukung Keputusan AHP, SAW, WP, MFEP": "Decision Support System: AHP, SAW, WP, MFEP",
+      "Program Python yang menerapkan empat metode pengambilan keputusan (AHP, SAW, WP, MFEP) untuk memeringkat alternatif dari data CSV.": "A Python program applying four decision-making methods (AHP, SAW, WP, MFEP) to rank alternatives from CSV data.",
+      "4 metode dalam satu program, lengkap dengan contoh kasus.": "4 methods in one program, with a sample case.",
+      "Pengisi Data Hilang": "Missing Data Filler",
+      "Alat web untuk mengisi nilai yang hilang pada data mentah, dibuat untuk mempercepat tahap persiapan data penelitian.": "A web tool for filling in missing values in raw data, built to speed up data preparation for research.",
+      "Sudah online dan bisa dipakai lewat browser.": "Live online and usable from a browser.",
+      "Buka aplikasi": "Open app",
+      "Email contoh": "Sample email",
+      "Saya sedang memperdalam Business Intelligence dan ilmu data. Terbuka untuk berdiskusi, belajar bersama, atau mengerjakan proyek data.": "I am deepening my Business Intelligence and data science skills. Open to discussion, learning together, or working on data projects.",
+      "Kode semua proyek ada di GitHub, satu proyek untuk satu branch. Untuk menghubungi saya, kirim email dengan penjelasan singkat.": "All project code is on GitHub, one project per branch. To reach me, send an email with a short description.",
+      "Diperbarui Oktober 2026": "Updated October 2026",
+      "Sketsa dasbor Power BI": "Sketch of a Power BI dashboard",
+      "Sketsa dasbor Streamlit dengan grafik garis": "Sketch of a Streamlit dashboard with a line chart",
+      "Sketsa sebaran titik kualitas udara": "Sketch of air quality scatter points",
+      "Sketsa grafik cuaca dengan batas ekstrem": "Sketch of a weather chart with an extreme threshold",
+      "Sketsa peringkat alternatif": "Sketch of ranked alternatives",
+      "Sketsa tabel dengan sel kosong": "Sketch of a table with empty cells",
+      "Sembilan proyek data dari GitHub, urut dari yang paling awal. Saring menurut jenis pekerjaan.": "Nine data projects from GitHub, earliest first. Filter by type of work.",
+      "Prediksi": "Prediction",
+      "Alat · Sep–Okt 2025": "Tool · Sep–Oct 2025",
+      "Alat · 2026": "Tool · 2026",
+      "Prediksi · 2026": "Prediction · 2026",
+      "Aplikasi Streamlit yang menerapkan empat metode pengambilan keputusan (AHP, SAW, WP, MFEP) untuk memeringkat alternatif, lengkap dengan langkah hitungnya.": "A Streamlit app applying four decision-making methods (AHP, SAW, WP, MFEP) to rank alternatives, with every calculation step shown.",
+      "4 metode dalam satu aplikasi; pada kasus uji, keempatnya memberi 5 teratas yang sama.": "4 methods in one app; on the test case, all four gave the same top 5.",
+      "Buka dasbor": "Open dashboard",
+      "Prediksi Dropout Jaya Jaya Institut": "Jaya Jaya Institut Dropout Prediction",
+      "Analisis profil siswa dan pengaruh beasiswa terhadap dropout, dasbor Tableau, dan model prediksi yang dipasang sebagai aplikasi Streamlit.": "Analysis of student profiles and the effect of scholarships on dropout, a Tableau dashboard, and a prediction model deployed as a Streamlit app.",
+      "Dropout 32,12% (1.421 siswa); tunggakan biaya jadi faktor risiko terbesar.": "Dropout rate 32.12% (1,421 students); unpaid tuition is the biggest risk factor.",
+      "LearnGuard: Peringatan Dini Siswa Berisiko": "LearnGuard: Early Warning for At-Risk Students",
+      "Capstone tim: sistem peringatan dini siswa berisiko gagal dari pola aktivitas belajar daring. Bagian saya adalah data science, dari pembersihan data sampai model dan dasbor.": "Team capstone: an early warning system for students at risk of failing, based on online learning activity. My part was data science, from data cleaning to the model and dashboard.",
+      "Model XGBoost dengan ROC-AUC 0,72; ambang 0,30 menjaring 91% siswa berisiko.": "XGBoost model with ROC-AUC 0.72; a 0.30 threshold catches 91% of at-risk students.",
+      "Pencatat Keuangan Pribadi": "Personal Finance Tracker",
+      "Aplikasi pencatat keuangan pribadi: scan struk dengan OCR, import mutasi bank dan sheet lama, dasbor KPI, serta ekspor data.": "Personal finance app: receipt scanning with OCR, import of bank statements and old sheets, a KPI dashboard, and data export.",
+      "Dilengkapi tes otomatis dan CI; tangkapan layar memakai data demo.": "Comes with automated tests and CI; screenshots use demo data.",
+      "Sketsa grafik batang dengan satu batang berisiko": "Sketch of a bar chart with one at-risk bar",
+      "Sketsa garis risiko dengan ambang peringatan": "Sketch of a risk line with a warning threshold",
+      "Sketsa struk belanja dan koin": "Sketch of a receipt and a coin",
+      "Sertifikat": "Certificates",
+      "Terbuka untuk magang di bidang data": "Open to internships in data",
+      "Semester akhir": "Final semester",
+      "· IPK 3,57 / 4,00": "· GPA 3.57 / 4.00",
+      "Pada 2026 saya lulus penuh Coding Camp (DBS Foundation x Dicoding) kelas Data Scientist, lalu menyusun proyek-proyek saya di GitHub, satu proyek untuk satu branch.": "In 2026 I fully graduated from Coding Camp (DBS Foundation x Dicoding) in the Data Scientist class, then organized my projects on GitHub, one project per branch.",
+      "Jakarta Barat, Indonesia": "West Jakarta, Indonesia",
+      "S1 Sistem Informasi, Universitas Tarumanagara": "Bachelor of Information Systems, Universitas Tarumanagara",
+      "Coding Camp 2026, Data Scientist (lulus penuh)": "Coding Camp 2026, Data Scientist (full graduate)",
+      "Indonesia (ibu), Inggris (EF SET B2, TOEFL 503)": "Indonesian (native), English (EF SET B2, TOEFL 503)",
+      "Mahasiswa semester akhir, target lulus 2027": "Final-semester student, expected to graduate in 2027",
+      "Sep – Okt 2026": "Sep – Oct 2026",
+      "Agt – Des 2024": "Aug – Dec 2024",
+      "Okt 2023 – Jul 2025": "Oct 2023 – Jul 2025",
+      "2023 – kini": "2023 – present",
+      "Program 9 jam bersama Hacktiv8 Indonesia. Proyek akhir mendapat nilai 88,25.": "A 9-hour program with Hacktiv8 Indonesia. The final project scored 88.25.",
+      "Lulus penuh program DBS Foundation x Dicoding: 961 jam, nilai rata-rata 89,83. Capstone LearnGuard bernilai 95, bagian saya adalah data science.": "Full graduate of the DBS Foundation x Dicoding program: 961 hours, average score 89.83. The LearnGuard capstone scored 95; my part was data science.",
+      "S1 Sistem Informasi · Universitas Tarumanagara": "B.Sc. Information Systems · Universitas Tarumanagara",
+      "Peminatan Business Intelligence: mempelajari cara mengolah data bisnis menjadi informasi untuk pengambilan keputusan.": "Business Intelligence concentration: learning how to turn business data into information for decision making.",
+      "Staf Humas · Tribute Concert The Music Lives On": "Public Relations Staff · Tribute Concert The Music Lives On",
+      "Menyusun dan menyebarkan pesan siaran, membantu menjaga kehadiran latihan di 90%, dan mencari mitra media dengan tingkat keberhasilan 75%.": "Wrote and sent broadcast messages, helped keep rehearsal attendance at 90%, and found media partners with a 75% success rate.",
+      "Facilities Specialist · Paduan Suara Universitas Tarumanagara": "Facilities Specialist · Tarumanagara University Choir",
+      "Mengelola barang dan ruangan organisasi, mencatat inventaris, dan berkoordinasi dengan divisi lain untuk kebutuhan harian maupun mendadak.": "Managed the organization's goods and rooms, recorded inventory, and coordinated with other divisions for daily and sudden needs.",
+      "SMA Regina Pacis · IPA": "Regina Pacis Senior High School · Natural Sciences",
+      "Aktif di paduan suara sekolah, panitia acara, dan publikasi.": "Active in the school choir, event committee, and publication.",
+      "Tingkat penguasaan diukur dari proyek di portofolio.": "Proficiency measured from the projects in the portfolio.",
+      "Data dan analisis": "Data and analysis",
+      "BI dan visualisasi": "BI and visualization",
+      "Pandas dan analisis data": "Pandas and data analysis",
+      "Plotly dan seaborn": "Plotly and seaborn",
+      "Git dan GitHub": "Git and GitHub",
+      "SQL Server dan SQLite": "SQL Server and SQLite",
+      "Skala 1 sampai 5, dinilai dari proyek di portofolio: 1 baru mulai, 3 bisa dikerjakan mandiri, 5 siap mengajarkan ke orang lain.": "Scale 1 to 5, rated from the portfolio projects: 1 just starting, 3 can work independently, 5 ready to teach others.",
+      "Bukti pelatihan dan sertifikasi. Klik Lihat untuk membuka gambar sertifikatnya. Sertifikat Dicoding punya tautan Verifikasi ke situs penerbitnya.": "Proof of training and certification. Click View to open the certificate image. Dicoding certificates have a Verify link to the issuer's site.",
+      "Program utama": "Main program",
+      "Kelas Data Scientist, 9 Februari sampai 20 Juli 2026. Lulus penuh dengan 961 jam belajar dan nilai rata-rata 89,83.": "Data Scientist class, February 9 to July 20, 2026. Full graduate with 961 learning hours and an average score of 89.83.",
+      "Lihat sertifikat": "View certificate",
+      "Lihat": "View",
+      "Verifikasi": "Verify",
+      "Bahasa dan lainnya": "Languages and others",
+      "English for Business Communication (nilai 72%)": "English for Business Communication (score 72%)",
+      "Data - AI Agent for Data Analysis (Hacktiv8 Indonesia, 9 jam, nilai 88,25)": "Data - AI Agent for Data Analysis (Hacktiv8 Indonesia, 9 hours, score 88.25)",
+      "MyEduSolve: pelatihan Generative AI (3 jam)": "MyEduSolve: Generative AI training (3 hours)",
+      "freeCodeCamp: Legacy JavaScript Algorithms and Data Structures (sekitar 300 jam)": "freeCodeCamp: Legacy JavaScript Algorithms and Data Structures (about 300 hours)",
+      "Online TOEFL Test 5 (Englishvit): skor 503": "Online TOEFL Test 5 (Englishvit): score 503",
+      "Organisasi dan relawan": "Organizations and volunteering",
+      "Panitia · CHOIROLOGY, Paduan Suara Universitas Tarumanagara": "Committee member · CHOIROLOGY, Tarumanagara University Choir",
+      "Sie Hubungan Masyarakat · The Music Lives On (konser PSUT)": "Public Relations section · The Music Lives On (PSUT concert)",
+      "Penyanyi · The Music Lives On (konser PSUT)": "Singer · The Music Lives On (PSUT concert)",
+      "Solo Singer · Serenade13, Students’ Recital PSUT": "Solo Singer · Serenade13, PSUT Students’ Recital",
+      "Relawan · Mini MCU / Pemeriksaan Kesehatan, Gereja Kristus Salvator Slipi": "Volunteer · Mini MCU / health check, Kristus Salvator Church, Slipi",
+      "Relawan non kesehatan · Bakti sosial pemeriksaan kesehatan, Gereja Kristus Salvator": "Non-medical volunteer · Health check charity event, Kristus Salvator Church",
+      "Tangkapan layar aplikasi Sistem Pendukung Keputusan": "Screenshot of the Decision Support System app",
+      "Tangkapan layar dasbor Power BI penjualan e-commerce": "Screenshot of the e-commerce sales Power BI dashboard",
+      "Tangkapan layar alat Pengisi Data Hilang": "Screenshot of the Missing Data Filler tool",
+      "Tangkapan layar dasbor Streamlit penjualan e-commerce": "Screenshot of the e-commerce sales Streamlit dashboard",
+      "Tangkapan layar dasbor kualitas udara": "Screenshot of the air quality dashboard",
+      "Tangkapan layar aplikasi prediksi dropout": "Screenshot of the dropout prediction app",
+      "Tangkapan layar dasbor LearnGuard": "Screenshot of the LearnGuard dashboard",
+      "Tangkapan layar dasbor pencatat keuangan (data demo)": "Screenshot of the finance tracker dashboard (demo data)",
+      "Sertifikat tanpa tombol Lihat belum diunggah ke halaman ini.": "Certificates without a View button are not uploaded to this page."
+  };
+  var langBtns = document.querySelectorAll('.lang button');
+  var items = null;
+
+  function split(s) { return s.match(/^(\s*)([\s\S]*?)(\s*)$/); }
+
+  function collect() {
+    items = [];
+    var root = document.querySelector('.wrap');
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = walker.nextNode())) {
+      var p = n.parentElement;
+      if (!n.nodeValue.trim() || (p && p.closest(SKIP))) continue;
+      items.push({ node: n, orig: n.nodeValue });
+    }
+    root.querySelectorAll('[aria-label]').forEach(function (el) {
+      items.push({ el: el, orig: el.getAttribute('aria-label') });
+    });
+  }
+
+  function fromDict(core) {
+    if (Object.prototype.hasOwnProperty.call(DICT, core)) return DICT[core];
+    var m = core.match(/^(\d) dari 5$/);
+    return m ? m[1] + ' of 5' : core;
+  }
+
+  function render() {
+    items.forEach(function (it) {
+      var m = split(it.orig);
+      var en = fromDict(m[2]);
+      if (it.node) it.node.nodeValue = m[1] + en + m[3];
+      else it.el.setAttribute('aria-label', en);
+    });
+  }
+
+  function restore() {
+    items.forEach(function (it) {
+      if (it.node) it.node.nodeValue = it.orig;
+      else it.el.setAttribute('aria-label', it.orig);
+    });
+  }
+
+  function dynamicLabels() {
+    var visible = 0;
+    cards.forEach(function (c) { if (!c.hidden) visible++; });
+    count.textContent = visible + (lang === 'en' ? ' projects' : ' proyek');
+    document.querySelectorAll('.copy').forEach(function (b) {
+      b.textContent = lang === 'en' ? 'Copy' : 'Salin';
+    });
+  }
+
+  function setLang(next) {
+    lang = next;
+    document.documentElement.lang = next;
+    langBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === next ? 'true' : 'false');
+    });
+    try { localStorage.setItem('lang', next); } catch (e) {}
+    dynamicLabels();
+    if (!items) collect();
+    if (next === 'id') restore(); else render();
+  }
+
+  langBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+  try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch (e) {}
+})();
+</script>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<script>
+(function () {
+  var bar = document.getElementById('progress');
+  function prog() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+  }
+  window.addEventListener('scroll', prog, { passive: true });
+  prog();
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  var root = document.documentElement;
+  root.classList.add('js-anim');
+  var sel = 'section > h2, section > .intro, section > .legend, .filters, .bio > *, .contact > *, .skills > .card, .tl li, .proj, .certs > *, .crow, footer';
+  var els = document.querySelectorAll(sel);
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) {
+    var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.setProperty('--d', Math.min(sibs % 4, 3) * 0.08 + 's');
+    el.classList.add('reveal');
+    el.querySelectorAll('.meter').forEach(function (m) {
+      m.querySelectorAll('i.on').forEach(function (b, n) { b.style.setProperty('--i', n); });
+    });
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
