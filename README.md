@@ -1,36 +1,35 @@
-# Interactive E-commerce Sales Analysis with Power BI
+# Interactive E-commerce Sales Analysis with Python (Streamlit)
 
-An interactive sales dashboard built on top of a SQL Server database, answering: *which countries and customers drive revenue?*
+A Streamlit dashboard for exploring e-commerce sales, rebuilt in Python from the Power BI version so both approaches can be compared on the same data.
 
-**Work period:** October 15, 2025 – October 17, 2025
+**Work period:** January 23, 2026
 
 ## Tools
-- SQL Server Management Studio (SSMS) – database creation, bulk loading, validation queries
-- Microsoft Power BI – data model and interactive dashboard
+Python · pandas · Streamlit · Plotly
 
 ## Data
 [E-Commerce Data (Kaggle)](https://www.kaggle.com/datasets/carrie1/ecommerce-data), downloaded October 15, 2025.
-Columns: `InvoiceNo`, `StockCode`, `Description`, `Quantity`, `InvoiceDate`, `UnitPrice`, `CustomerID`, `Country`.
 
-## Workflow
-1. Create database `FOTOFOLIO` and a typed `transactions` table (`DECIMAL` price, `DATETIME` date).
-2. Load the CSV with `BULK INSERT`.
-3. Validate with SQL: top 10 countries by revenue and top 10 customers by spending. Cancelled/invalid rows are excluded (`Quantity > 0 AND UnitPrice > 0`).
-4. Build the interactive dashboard in Power BI.
+## Features
+- **Data cleaning:** removes rows with `Quantity <= 0` or `UnitPrice <= 0`; computes `sales = Quantity × UnitPrice`.
+- **Sidebar filters:** date range, country, number of top products, number of top countries.
+- **KPI cards:** Total Sales, Total Orders, Total Customers, Average Order Value.
+- **Charts (Plotly):** monthly sales trend, top products by sales, top countries by sales.
+- Cached data loading with `st.cache_data`.
 
-Revenue = `Quantity × UnitPrice`.
+## Run locally
+```bash
+pip install pandas streamlit plotly
+streamlit run code.py
+```
 
 ## Files
 | File | Description |
 |---|---|
-| `Interactive_E-commerce_Sales_Analysis_with_Power_BI.sql` | Database, table, load and validation queries |
-| `Interactive_E-commerce_Sales_Analysis_with_Power_BI.pbix` | Power BI dashboard |
-| `Interactive_E-commerce_Sales_Analysis_with_Power_BI.pdf` | Dashboard export |
-| `Dashboard_Interactive_E-commerce_Sales_Analysis_with_Power_BI_Demo.mp4` | Demo video |
+| `code.py` | Streamlit app |
 | `data.csv` | Source data |
 
-## Preview
-Watch `Dashboard_Interactive_E-commerce_Sales_Analysis_with_Power_BI_Demo.mp4`.
+> TODO: add a screenshot and the live app link if deployed.
 
 ## Related
-Same dataset rebuilt in Python/Streamlit: branch `Interactive_E-commerce_Sales_Analysis_with_Python`.
+Power BI + SQL version: branch `Interactive_E-commerce_Sales_Analysis_with_Power_BI`.
