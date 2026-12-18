@@ -29,10 +29,30 @@ Revenue = `Quantity × UnitPrice`.
 | `Dashboard_Interactive_E-commerce_Sales_Analysis_with_Power_BI_Demo.mp4` | Demo video |
 | `data.csv` | Source data |
 
-## Preview
-Watch `Dashboard_Interactive_E-commerce_Sales_Analysis_with_Power_BI_Demo.mp4`.
+## Dashboard
+![Power BI dashboard](assets/powerbi-dashboard.png)
 
-> TODO: add 2–3 dashboard screenshots and 2–3 key findings (e.g. top country share of revenue).
+Dashboard (3 pages in the PDF export):
+- **Overview:** KPI cards (total monthly sales, total customers, total transactions), customer-segment donut, country slicer, monthly sales trend and a gauge.
+- **RFM table:** recency, frequency and monetary value per customer and country, used to flag *Lost Customers*.
+- **Products:** top 100 products by total monthly sales.
+
+Demo video: `Dashboard_Interactive_E-commerce_Sales_Analysis_with_Power_BI_Demo.mp4`.
+
+## Key findings
+Computed from the dataset after excluding cancelled/invalid rows (`Quantity > 0` and `UnitPrice > 0`, 530,104 rows, Dec 2010 – Dec 2011):
+
+| Metric | Value |
+|---|---|
+| Total revenue | £10.67M |
+| Orders / customers (with ID) | 19,960 / 4,338 |
+| Average order value | £534 |
+| Top country | United Kingdom, **84.6%** of revenue (£9.03M), then Netherlands, EIRE, Germany, France |
+| Peak month | November 2011 (£1.51M), sales climb from September |
+| Customer concentration | Top 20% of customers = **74.6%** of revenue |
+| Top customer | ID 14646 (£280K) |
+
+Notes: about 132K rows have no `CustomerID`; non-product lines such as `DOTCOM POSTAGE` are included in revenue.
 
 ## Related
 Same dataset rebuilt in Python/Streamlit: branch `Interactive_E-commerce_Sales_Analysis_with_Python`.
