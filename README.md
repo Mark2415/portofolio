@@ -17,19 +17,36 @@ Python · pandas · Streamlit · Plotly
 - **Charts (Plotly):** monthly sales trend, top products by sales, top countries by sales.
 - Cached data loading with `st.cache_data`.
 
+## Screenshot
+![Streamlit dashboard](streamlit-dashboard.png)
+
 ## Run locally
 ```bash
-pip install pandas streamlit plotly
+pip install -r requirements.txt
 streamlit run code.py
 ```
+On Windows, if `streamlit` is not recognised, run it through Python from the project folder:
+```powershell
+py streamlit run code.py
+```
+Run the command from the project folder, because the app reads `data.csv` from the current directory.
+
+Tested on Python 3.10 (pandas 2.3, Streamlit 1.65) and Python 3.13 (pandas 3.1, Streamlit 1.68).
 
 ## Files
 | File | Description |
 |---|---|
 | `code.py` | Streamlit app |
+| `requirements.txt` | Dependencies |
 | `data.csv` | Source data |
 
-> TODO: add a screenshot and the live app link if deployed.
+## Key findings
+Same cleaning as the Power BI version (530,104 valid rows, Dec 2010 – Dec 2011):
+- Revenue £10.67M from 19,960 orders and 4,338 customers (average order value £534).
+- United Kingdom contributes 84.6% of revenue; Netherlands, EIRE, Germany and France follow.
+- Sales peak in November 2011 (£1.51M) after rising from September.
+- Top products by sales include `REGENCY CAKESTAND 3 TIER`, `PAPER CRAFT, LITTLE BIRDIE` and `WHITE HANGING HEART T-LIGHT HOLDER`.
+- The December 2011 drop in the monthly chart is because the data ends on December 9, 2011, not a real decline.
 
 ## Related
 Power BI + SQL version: branch `Interactive_E-commerce_Sales_Analysis_with_Power_BI`.

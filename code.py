@@ -56,10 +56,16 @@ selected_country = st.sidebar.selectbox(
     country_list
 )
 
+# the picker returns one date while the user is still choosing the end date
+if len(date_range) == 2:
+    start_date, end_date = date_range
+else:
+    start_date, end_date = date_range[0], max_date # type: ignore
+
 # apply filters
 filtered_df = df[
-    (df["InvoiceDate"].dt.date >= date_range[0]) &
-    (df["InvoiceDate"].dt.date <= date_range[1])
+    (df["InvoiceDate"].dt.date >= start_date) &
+    (df["InvoiceDate"].dt.date <= end_date)
 ]
 
 if selected_country != "ALL":
@@ -72,7 +78,7 @@ total_customers = filtered_df["CustomerID"].nunique()
 avg_order_value = total_sales / total_orders if total_orders > 0 else 0
 
 col1, col2, col3, col4 = st.columns(4)
-col1.metric("Total Sales", f"£ {total_sales:,.2f}")
+col1.metric("Total Sales", f"£ {total_sales/1e6:,.2f}M" if total_sales >= 1e6 else f"£ {total_sales:,.2f}")
 col2.metric("Total Orders", total_orders)
 col3.metric("Total Customers", total_customers)
 col4.metric("Average Order Value", f"£ {avg_order_value:,.2f}")
@@ -83,7 +89,7 @@ st.divider()
 monthly_sales = (
     filtered_df
     .set_index("InvoiceDate")
-    .resample("M")["sales"]
+    .resample("ME")["sales"]
     .sum()
     .reset_index()
 )
@@ -95,7 +101,7 @@ fig_monthly_sales = px.line(
     title="Monthly Sales"
 )
 
-st.plotly_chart(fig_monthly_sales, use_container_width=True)
+st.plotly_chart(fig_monthly_sales, width="stretch")
 
 # top products
 top_n = st.sidebar.number_input(
@@ -122,7 +128,7 @@ fig_products = px.bar(
     title=f"Top {top_n} Products by Sales"
 )
 
-st.plotly_chart(fig_products, use_container_width=True)
+st.plotly_chart(fig_products, width="stretch")
 
 # sales by country
 top_c = st.sidebar.number_input(
@@ -149,7 +155,7 @@ fig_country_sales = px.bar(
     title=f"Top {top_c} Countries by Sales"
 )
 
-st.plotly_chart(fig_country_sales, use_container_width=True)
+st.plotly_chart(fig_country_sales, width="stretch")
 
 # detail table
 st.subheader("Transaction Details")
@@ -167,5 +173,5 @@ st.dataframe(
         ]
     ]
     .sort_values(by="InvoiceDate", ascending=False),
-    use_container_width=True
+    width="stretch"
 )
