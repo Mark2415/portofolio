@@ -67,11 +67,16 @@ st.markdown(
     [data-testid="stSidebar"] {
         background-color: #0F172A;
     }
-    /* Optional: Style text to ensure visibility on dark background */
-    [data-testid="stSidebar"] .stMarkdown, 
-    [data-testid="stSidebar"] .stTitle,
-    [data-testid="stSidebar"] .stRadio {
-        color: #ffffff;
+    /* Make every text element in the sidebar readable on the dark background
+       (headings, radio labels and options are nested inside their own elements) */
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] [data-testid="stWidgetLabel"] * {
+        color: #F1F5F9 !important;
     }
     </style>
     """,
@@ -638,16 +643,16 @@ elif choice == "Model MLM":
     st.markdown("---")
 
     # --- BAGIAN 1: RINGKASAN METRIK ---
-    st.subheader("Ringkasan Performa Model (Gradient Boosting)")
+    st.subheader("Ringkasan Performa Model Produksi (XGBoost)")
     
     col1, col2, col3, col4 = st.columns(4)
     
     with col1:
-        st.metric("AUC-ROC (Best)", "0.7212", help="Gradient Boosting Weighted")
+        st.metric("AUC-ROC (CV)", "0.7205", help="Rata-rata 5-fold CV; AUC data uji 0.7204")
     with col2:
         st.metric("Recall (Deteksi Risiko)", "62.5%", help="Persentase siswa berisiko yang berhasil dideteksi")
     with col3:
-        st.metric("Precision", "62.6%", help="Akurasi prediksi risiko")
+        st.metric("Precision", "63.0%", help="Akurasi prediksi risiko")
     with col4:
         st.metric("Accuracy", "66.0%", help="Total prediksi benar")
 
@@ -744,9 +749,9 @@ elif choice == "Model MLM":
 
     # --- DROPDOWN 2: Model & Evaluasi ---
     with st.expander("2. Arsitektur Model & ROC Curve", expanded=False):
-        st.markdown("### Detail Gradient Boosting & Kurva ROC")
+        st.markdown("### Confusion Matrix XGBoost & Kurva ROC")
         images_part2 = [
-            "03_gradient_boosting.png",
+            "03_confusion_matrix.png",
             "04_ROC Curve Performance.png"  # Perhatikan spasi di nama file
         ]
         for img in images_part2:
@@ -766,12 +771,14 @@ elif choice == "Model MLM":
     # --- BAGIAN 3: INSIGHT TEKS ---
     with st.expander("Baca Insight Strategis & Rekomendasi"):
         st.markdown("""
-        **1. Performa Model:** Gradient Boosting (Weighted) unggul dengan AUC 0.7212.
-        **2. Threshold Tuning:** 
-           - Threshold 0.55 (Default) untuk efisiensi biaya.
-           - Threshold 0.30 untuk keselamatan siswa (Recall 90%).
-        **3. Fitur Penting:** 
-           - `click_w4` (Aktivitas Minggu 4) adalah prediktor terkuat.
-           - `is_late` (Keterlambatan Tugas) adalah sinyal bahaya dini.
-           - Perilaku lebih penting daripada demografi.
+**1. Performa Model:** XGBoost dipilih sebagai model produksi karena AUC CV tertinggi (0.7205). Di data uji, Gradient Boosting (0.7212) dan XGBoost (0.7204) praktis setara.
+
+**2. Threshold Tuning:**
+- Threshold 0.55 untuk efisiensi biaya intervensi.
+- Threshold 0.30 untuk keselamatan siswa (recall 91%).
+
+**3. Fitur Penting:**
+- `click_w4` (aktivitas minggu ke-4) adalah prediktor terkuat.
+- `is_late` (keterlambatan tugas pertama) adalah sinyal bahaya dini.
+- Perilaku lebih penting daripada demografi.
         """)

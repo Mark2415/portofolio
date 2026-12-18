@@ -35,8 +35,8 @@ Python 3.11 · pandas · NumPy · matplotlib · seaborn · SciPy · scikit-learn
 | Random Forest | 0.716 | 0.716 | 0.647 |
 | Logistic Regression | 0.710 | 0.712 | 0.659 |
 
-- Threshold optimal **0.55** (F1 macro tertinggi). Menurunkan threshold ke 0.30 menaikkan recall siswa berisiko ke **0.91**, cocok jika tujuan utamanya tidak melewatkan siswa berisiko.
-- Model yang disimpan untuk produksi: XGBoost yang di-fit ulang pada seluruh data (`model_xgboost.pkl`, `threshold.pkl`, `feature_names.pkl`), dipakai oleh API tim AI.
+- Threshold optimal untuk XGBoost: **0.55** (F1 macro tertinggi). Menurunkan threshold ke 0.30 menaikkan recall siswa berisiko ke **0.91**, cocok jika tujuan utamanya tidak melewatkan siswa berisiko.
+- **Model produksi: XGBoost**, dipilih karena ROC-AUC CV-nya tertinggi. Threshold di-tuning untuk model yang sama, lalu model di-fit ulang pada seluruh data (`model_xgboost.pkl`, `threshold.pkl`, `feature_names.pkl`). Artefak ini dipakai oleh API tim AI.
 
 ## Dashboard
 ![Dashboard LearnGuard](assets/learnguard-dashboard.png)
